@@ -481,7 +481,7 @@ export function Game() {
               <div><dt>Par</dt><dd>The fewest possible border crossings.</dd></div>
               <div><dt>Scope</dt><dd>World or one connected continent.</dd></div>
               <div><dt>Endpoints</dt><dd>Fix either end, both ends, or leave both random.</dd></div>
-              <div><dt>Boundaries</dt><dd>Google Maps provides the visual boundary layer. The game graph is audited separately.</dd></div>
+              <div><dt>Boundaries</dt><dd>The orientation map shows position and direction without country labels or answer-revealing borders. The route graph is audited separately.</dd></div>
             </dl>
             <button className="text-button text-button--primary" onClick={() => setRulesOpen(false)}>Return to map</button>
           </section>
