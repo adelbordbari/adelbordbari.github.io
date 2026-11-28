@@ -1,4 +1,4 @@
-:HL["/maproute/_next/static/chunks/2cpp4bh10xv0v.css","style"]
+:HL["/maproute/next-assets/static/chunks/2cpp4bh10xv0v.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"ejAa07sYki1cNvkB4Bqco","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Z3rs8yowwG6XCxe4YJ61a","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

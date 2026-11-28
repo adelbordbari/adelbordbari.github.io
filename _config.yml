@@ -40,9 +40,6 @@ comments:
 plugins:
  - jekyll-feed
 
-include:
-  - maproute/_next
-
 ### CUSTOM
 collections:
   code:

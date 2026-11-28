@@ -38,28 +38,20 @@ Google Maps supplies the visible basemap and political-boundary presentation. Th
 
 ## Publish at adelbordbari.github.io/maproute/
 
-Build with the subpath enabled:
+Build with the subpath enabled and refresh the checked-in static files:
 
 ```bash
 npm run build:github
 ```
 
-For a Google-enabled production build:
+The publisher copies `out/` into this directory and rewrites Next's `_next` asset path to the Jekyll-safe `next-assets` directory. Commit the refreshed static files with the source changes.
 
-```bash
-NEXT_PUBLIC_BASE_PATH=/maproute \
-NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_restricted_browser_key \
-npm run build
-```
-
-Copy the contents of `out/` into `maproute/` in the `adelbordbari.github.io` repository. Because Next emits a `_next` directory, add this to the Jekyll `_config.yml`:
+The main Jekyll config exposes the game in the site navigation:
 
 ```yaml
-include:
-  - maproute/_next
+navigation:
+  - {title: "Atlas Run", url: "/maproute/"}
 ```
-
-Then build the Jekyll site and verify `/maproute/` before committing only the new game directory and the `_config.yml` include change.
 
 ## Country data
 
