@@ -1,6 +1,7 @@
 import {
   cpSync,
   existsSync,
+  mkdirSync,
   readFileSync,
   readdirSync,
   renameSync,
@@ -12,11 +13,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const siteRoot = path.resolve(projectRoot, "..");
 const outputRoot = path.join(projectRoot, "out");
+const publishRoot = path.join(siteRoot, "projects", "atlas-run");
 const nextOutput = path.join(outputRoot, "_next");
 const publicAssets = path.join(outputRoot, "next-assets");
-const sourcePrefix = "/maproute/_next/";
-const publicPrefix = "/maproute/next-assets/";
+const basePath = "/projects/atlas-run";
+const sourcePrefix = basePath + "/_next/";
+const publicPrefix = basePath + "/next-assets/";
 const textExtensions = new Set([".css", ".html", ".js", ".json", ".svg", ".txt"]);
 
 if (!existsSync(path.join(outputRoot, "index.html")) || !existsSync(nextOutput)) {
@@ -37,21 +41,40 @@ function rewriteAssetPaths(directory) {
     if (!textExtensions.has(path.extname(filePath))) continue;
 
     const contents = readFileSync(filePath, "utf8");
-    if (!contents.includes(sourcePrefix)) continue;
-    writeFileSync(filePath, contents.replaceAll(sourcePrefix, publicPrefix));
+    const rewritten = contents.replaceAll(sourcePrefix, publicPrefix).replaceAll("\r\n", "\n").split("\n").map((line) => line.trimEnd()).join("\n").trimEnd() + "\n";
+    writeFileSync(filePath, rewritten);
   }
 }
 
 rewriteAssetPaths(outputRoot);
 
-for (const generatedDirectory of ["_next", "next-assets"]) {
-  rmSync(path.join(projectRoot, generatedDirectory), { force: true, recursive: true });
-}
+rmSync(publishRoot, { force: true, recursive: true });
+mkdirSync(publishRoot, { recursive: true });
 
 for (const entry of readdirSync(outputRoot)) {
-  cpSync(path.join(outputRoot, entry), path.join(projectRoot, entry), {
+  cpSync(path.join(outputRoot, entry), path.join(publishRoot, entry), {
     recursive: true,
   });
 }
 
-console.log("Published the static export with Jekyll-safe asset paths.");
+for (const legacyEntry of [
+  "404.html",
+  "404",
+  "DepartureMono-Regular.woff2",
+  "PTSans-Bold.woff",
+  "PTSans-Regular.woff",
+  "PTSerif-Bold.ttf",
+  "PTSerif-Regular.ttf",
+  "fonts-license.txt",
+  "icon.svg",
+  "__next.__PAGE__.txt",
+  "__next._full.txt",
+  "__next._tree.txt",
+  "_not-found",
+  "index.txt",
+  "next-assets",
+]) {
+  rmSync(path.join(projectRoot, legacyEntry), { force: true, recursive: true });
+}
+
+console.log("Published the static export to " + publishRoot + ".");

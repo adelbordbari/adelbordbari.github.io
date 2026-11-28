@@ -19,20 +19,20 @@ Things I have designed and built. Some are finished; some are still becoming.
     </div>
     <div class="catalog-row" role="row">
       <span role="cell" data-label="Type">Web game</span>
-      <a role="cell" data-label="Project" href="/maproute/">
+      <a role="cell" data-label="Project" href="/projects/atlas-run/">
         <span class="catalog-entry__title">Atlas Run</span>
       </a>
-      <a class="catalog-kind" role="cell" data-label="Open" href="/maproute/" aria-label="Play Atlas Run">
+      <a class="catalog-kind" role="cell" data-label="Open" href="/projects/atlas-run/" aria-label="Play Atlas Run">
         <span>Play</span>
       </a>
     </div>
     <div class="catalog-row" role="row">
       <span role="cell" data-label="Type">Telegram bot</span>
-      <a role="cell" data-label="Project" href="https://t.me/wordlegrambot">
+      <a role="cell" data-label="Project" href="/projects/wordlegram/">
         <span class="catalog-entry__title">Wordlegram Bot</span>
       </a>
-      <a class="catalog-kind" role="cell" data-label="Open" href="https://t.me/wordlegrambot" aria-label="Open Wordlegram Bot on Telegram">
-        <span>@wordlegrambot</span>
+      <a class="catalog-kind" role="cell" data-label="Open" href="/projects/wordlegram/" aria-label="Read about Wordlegram">
+        <span>Read</span>
       </a>
     </div>
   </div>

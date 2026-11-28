@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:github": "NEXT_PUBLIC_BASE_PATH=/maproute next build && node scripts/publish-github.mjs",
+    "build:github": "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY= NEXT_PUBLIC_BASE_PATH=/projects/atlas-run next build && node scripts/publish-github.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

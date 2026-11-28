@@ -1,9 +1,13 @@
 ---
-layout: default
+layout: page
 title: Comics
 permalink: /comics/
+collection_name: comics
+pagination_base: /comics/
 current_page: 1
 per_page: 10
 ---
 
-{% include comic-index.html %}
+Linguistics, technology, and social commentary in sequential form.
+
+{% include simple-collection-index.html %}

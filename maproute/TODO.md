@@ -5,9 +5,9 @@ The current release is the playable MVP. Tasks are grouped roughly in the order 
 ## Next release
 
 - [ ] Add a daily route seeded by UTC date, alongside unlimited practice mode.
-- [ ] Add challenge URLs: `/maproute/?from=IRN&to=RUS&scope=world`.
-- [ ] Make Google boundary polygons clickable so a country can be guessed directly from the map.
-- [ ] Highlight visited countries through Google data-driven boundary styling and mapped Place IDs.
+- [ ] Add challenge URLs: `/projects/atlas-run/?from=IRN&to=RUS&scope=world`.
+- [ ] Add free, locally hosted boundary polygons and make countries clickable so a country can be guessed directly from the map.
+- [ ] Highlight visited countries through the local boundary layer.
 - [ ] Add difficulty presets based on par length and graph branching factor.
 - [ ] Add a compact first-run tutorial that plays one guided route.
 - [ ] Add a route-history screen with local best scores and mistake counts.
@@ -16,10 +16,10 @@ The current release is the playable MVP. Tasks are grouped roughly in the order 
 ## Border and data governance
 
 - [ ] Publish the exact gameplay border policy: land borders, exclaves, dependencies, and overseas territories.
-- [ ] Audit every adjacency against the current Google Maps presentation and record exceptions.
+- [ ] Audit every adjacency against the selected open boundary dataset and record exceptions.
 - [ ] Create a versioned `border-exceptions.json` instead of keeping exceptions in the generator script.
 - [ ] Add a “report a border issue” link that includes the two ISO codes and dataset version.
-- [ ] Decide how localization should affect disputed boundaries; Google Maps can present boundaries differently by region.
+- [ ] Decide how localization should affect disputed boundaries; the chosen dataset represents disputed boundaries.
 - [ ] Show the country-graph version and last audit date in the field guide.
 - [ ] Add automated graph checks for disconnected components, asymmetric borders, and accidental shortcuts.
 
@@ -55,7 +55,7 @@ The current release is the playable MVP. Tasks are grouped roughly in the order 
 ## Operations
 
 - [ ] Automate the combined Next export and Jekyll deployment in GitHub Actions.
-- [ ] Add Google Maps quota limits, billing alerts, and API-key rotation notes.
+- [ ] Document the free boundary dataset update process.
 - [ ] Add privacy-friendly analytics for round starts, completions, and abandonment.
 - [ ] Add error monitoring for map-load and dataset failures.
 - [ ] Add bundle-size and Lighthouse budgets to CI.

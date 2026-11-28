@@ -1,4 +1,0 @@
-:HL["/maproute/next-assets/static/chunks/1oe00uows15ab.css","style"]
-:HL["/assets/css/index.css","style"]
-1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"2CX_LUOe1kDeNVskw4R5_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

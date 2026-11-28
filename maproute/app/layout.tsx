@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Connect two countries by land in as few border crossings as possible.",
   applicationName: "Atlas Run",
   authors: [{ name: "Adel Bordbari", url: "https://adelbordbari.github.io/" }],
-  alternates: { canonical: "https://adelbordbari.github.io/maproute/" },
+  alternates: { canonical: "https://adelbordbari.github.io/projects/atlas-run/" },
 };
 
 export const viewport: Viewport = {
