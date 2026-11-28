@@ -25,6 +25,7 @@ navigation:                # accepts {file, title, url, icon, sidebaricon}
   - {file: "comics.md", icon: comments}
   - {file: "farsi.md", icon: language}
   - {file: "etc.md", icon: asterisk}
+  - {title: "Atlas Run", url: "/maproute/"}
 
 external:                  # shows a footer with social links - for available icons see fontawesome.com/icons
   - {title: About, icon: address-card, file: "about.md"}
@@ -38,6 +39,9 @@ comments:
 
 plugins:
  - jekyll-feed
+
+include:
+  - maproute/_next
 
 ### CUSTOM
 collections:

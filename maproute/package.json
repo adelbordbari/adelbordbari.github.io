@@ -1,0 +1,29 @@
+{
+  "name": "atlas-run",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:github": "NEXT_PUBLIC_BASE_PATH=/maproute next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "data:generate": "node scripts/generate-countries.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.83.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/google.maps": "^3.67.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "world-countries": "5.1.0"
+  }
+}
