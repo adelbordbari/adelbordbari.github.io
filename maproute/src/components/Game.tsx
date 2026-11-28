@@ -291,47 +291,28 @@ export function Game() {
   }
 
   if (!round || !currentCountry) {
-    return <main className="game-shell game-loading"><Compass size={24} /><span>Plotting field map…</span></main>;
+    return <div className="atlas-run game-loading"><Compass size={24} /><span>Plotting field map…</span></div>;
   }
 
   return (
-    <>
-    <a className="skip-link" href="#game-content">Skip to game</a>
-    <main className="game-shell" id="game-content">
-      <header className="masthead">
-        <a className="site-return" href="/">
-          <span>Independent web notebook</span>
-          <strong>Adel B.</strong>
-        </a>
-        <nav className="site-nav" aria-label="Primary navigation">
-          <a href="/">Home</a>
-          <a href="/code/">Code</a>
-          <a href="/album/">Albums</a>
-          <a href="/theater/">Theater</a>
-          <a href="/comics/">Comics</a>
-          <a href="/farsi/"><span lang="fa" dir="rtl">فارسی</span></a>
-          <a href="/etc/">Et cetera</a>
-          <a href="/maproute/" className="selected" aria-current="page">Atlas Run</a>
-        </nav>
-      </header>
-
-      <section className="game-intro" aria-labelledby="game-title">
+    <article className="atlas-run" id="game-content">
+      <header className="page-header atlas-run__header" aria-labelledby="game-title">
         <div>
-          <span className="config-label">Field experiment / 01</span>
+          <span className="utility-label">Field experiment / 01</span>
           <h1 id="game-title">Atlas Run</h1>
-          <p>Connect two countries by land in as few border crossings as possible.</p>
+          <p className="atlas-run__lede">Connect two countries by land in as few border crossings as possible.</p>
         </div>
         <div className="masthead-actions">
-          <span>{stats.played} routes logged on this device</span>
+          <span className="utility-label">{stats.played} routes logged on this device</span>
           <button type="button" onClick={() => setRulesOpen(true)}>
             <CircleHelp size={18} /> How to play
           </button>
         </div>
-      </section>
+      </header>
 
       <section className="route-config" aria-label="Route settings">
         <div className="scope-control">
-          <span className="config-label">Route scope</span>
+          <span className="utility-label">Route scope</span>
           <div className="continent-tabs">
             {continentOptions.map((option) => (
               <button
@@ -371,7 +352,7 @@ export function Game() {
         <section className="map-panel" aria-label="Route map">
           <header className="panel-heading">
             <div>
-              <span className="config-label">Orientation map</span>
+              <span className="utility-label">Orientation map</span>
               <h2>{round.start.name} <span>/</span> {round.target.name}</h2>
             </div>
             <div className="map-key" aria-label="Map legend">
@@ -398,7 +379,7 @@ export function Game() {
         <aside className="play-panel">
           <header className="play-header">
             <div>
-              <span className="config-label">Field log</span>
+              <span className="utility-label">Field log</span>
               <h2>Find the next border.</h2>
             </div>
             <div className="metrics">
@@ -484,18 +465,6 @@ export function Game() {
         </aside>
       </div>
 
-      <footer className="site-footer">
-        <div className="site-footer__copy">
-          <span className="config-label">Production note</span>
-          <p>Atlas Run is a work in progress by Adel B. · Land borders only.</p>
-        </div>
-        <nav className="footer-nav" aria-label="External links">
-          <a href="/about/">About</a>
-          <a href="mailto:bordbariadel@gmail.com">Mail</a>
-          <a href="https://github.com/adelbordbari">Github</a>
-        </nav>
-      </footer>
-
       <div className={`feedback-bar ${feedback ? `feedback-bar--${feedback.kind} visible` : ""}`} role="status" aria-live="polite">
         <span>{feedback?.kind === "success" ? "OK" : feedback?.kind === "error" ? "NO" : "NOTE"}</span>
         <p>{feedback?.message}</p>
@@ -505,7 +474,7 @@ export function Game() {
         <div className="modal-backdrop" role="presentation" onMouseDown={() => setRulesOpen(false)}>
           <section className="modal-card rules-card" role="dialog" aria-modal="true" aria-labelledby="rules-title" onMouseDown={(event) => event.stopPropagation()}>
             <button className="modal-close" onClick={() => setRulesOpen(false)} aria-label="Close"><X size={19} /></button>
-            <span className="config-label">Field guide</span>
+            <span className="utility-label">Field guide</span>
             <h2 id="rules-title">Cross borders. Reach the target.</h2>
             <p>Name a country that shares a land border with your current position. The map tells you where the target is, but never which route to take.</p>
             <dl className="rule-grid">
@@ -523,7 +492,7 @@ export function Game() {
         <div className="modal-backdrop">
           <section className="modal-card result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
             <span className="result-mark"><Check size={22} /></span>
-            <span className="config-label">Route complete</span>
+            <span className="utility-label">Route complete</span>
             <h2 id="result-title">{overPar === 0 ? "Exact route." : "Destination reached."}</h2>
             <p>{round.start.name} to {round.target.name}. You crossed {routeHops} borders; par was {par}.</p>
             <div className="result-numbers">
@@ -542,7 +511,6 @@ export function Game() {
           </section>
         </div>
       )}
-    </main>
-    </>
+    </article>
   );
 }
