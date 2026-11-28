@@ -30,7 +30,8 @@ The production build is a static Next.js export in `out/`.
 3. Add an HTTP referrer restriction for `https://adelbordbari.github.io/*`.
 4. Restrict the key to **Maps JavaScript API**.
 5. Put it in `.env.local` as `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`.
-6. Optionally create a JavaScript vector map ID with a dark cloud style and set `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`.
+
+The game applies its own label-free map style: country borders remain visible, while country and city names are hidden so the map does not reveal answers.
 
 The key is delivered to browsers by design, so referrer and API restrictions are required. Never commit `.env.local`.
 
@@ -46,11 +47,11 @@ npm run build:github
 
 The publisher copies `out/` into this directory and rewrites Next's `_next` asset path to the Jekyll-safe `next-assets` directory. Commit the refreshed static files with the source changes.
 
-The main Jekyll config exposes the game in the site navigation:
+The main Jekyll config exposes the Projects index in the site navigation; Atlas Run is listed there:
 
 ```yaml
 navigation:
-  - {title: "Atlas Run", url: "/maproute/"}
+  - {file: "projects.md"}
 ```
 
 ## Country data

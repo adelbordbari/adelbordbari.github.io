@@ -41,8 +41,7 @@ function loadGoogleMaps(apiKey: string): Promise<void> {
 
 const darkMapStyle: google.maps.MapTypeStyle[] = [
   { elementType: "geometry", stylers: [{ color: "#111210" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#8e8c84" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#111210" }] },
+  { elementType: "labels", stylers: [{ visibility: "off" }] },
   { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#50504a" }] },
   { featureType: "administrative.country", elementType: "geometry.stroke", stylers: [{ color: "#817e74" }, { weight: 1.15 }] },
   { featureType: "administrative.province", elementType: "geometry.stroke", stylers: [{ color: "#353632" }] },
@@ -65,7 +64,7 @@ function project(country: Country): { x: number; y: number } {
   };
 }
 
-function FallbackMap({ route, target, state }: RouteMapProps & { state: MapState }) {
+function FallbackMap({ route, target }: RouteMapProps) {
   const points = route.map(project);
   const targetPoint = project(target);
   const routePoints = points.map((point) => `${point.x},${point.y}`).join(" ");
@@ -96,9 +95,6 @@ function FallbackMap({ route, target, state }: RouteMapProps & { state: MapState
         ))}
         <circle className="fallback-point fallback-point--target" cx={targetPoint.x} cy={targetPoint.y} r="7" />
       </svg>
-      <div className="map-provider-note">
-        {state === "error" ? "Google Maps could not load — showing coordinate preview" : "Coordinate preview — add a Google Maps key for live boundaries"}
-      </div>
     </div>
   );
 }
@@ -109,7 +105,6 @@ export function RouteMap({ route, target }: RouteMapProps) {
   const overlaysRef = useRef<Array<google.maps.Circle | google.maps.Polyline>>([]);
   const [state, setState] = useState<MapState>("loading");
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-  const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID;
   const routeKey = useMemo(() => route.map((country) => country.code).join("-"), [route]);
 
   useEffect(() => {
@@ -131,7 +126,7 @@ export function RouteMap({ route, target }: RouteMapProps) {
           fullscreenControl: true,
           gestureHandling: "cooperative",
           clickableIcons: false,
-          ...(mapId ? { mapId } : { styles: darkMapStyle }),
+          styles: darkMapStyle,
         };
         mapRef.current = new google.maps.Map(containerRef.current, options);
         setState("google");
@@ -143,7 +138,7 @@ export function RouteMap({ route, target }: RouteMapProps) {
     return () => {
       cancelled = true;
     };
-  }, [apiKey, mapId]);
+  }, [apiKey]);
 
   useEffect(() => {
     if (state !== "google" || !mapRef.current) return;
@@ -213,14 +208,13 @@ export function RouteMap({ route, target }: RouteMapProps) {
   }, [routeKey, state, target]);
 
   if (state === "fallback" || state === "error") {
-    return <FallbackMap route={route} target={target} state={state} />;
+    return <FallbackMap route={route} target={target} />;
   }
 
   return (
     <div className="google-map-wrap">
       <div ref={containerRef} className="google-map" aria-label="Interactive Google map showing your route" />
       {state === "loading" && <div className="map-loading">Loading boundary map…</div>}
-      {state === "google" && <div className="map-provider-note map-provider-note--live">Boundary display by Google Maps</div>}
     </div>
   );
 }

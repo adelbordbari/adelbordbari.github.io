@@ -38,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <a href="/comics/"><span>Comics</span></a>
               <a href="/farsi/"><span lang="fa" dir="rtl">فارسی</span></a>
               <a href="/etc/"><span>Et cetera</span></a>
-              <a href="/maproute/" className="selected" aria-current="page"><span>Atlas Run</span></a>
+              <a href="/projects/" className="selected" aria-current="location"><span>Projects</span></a>
             </nav>
           </header>
 
