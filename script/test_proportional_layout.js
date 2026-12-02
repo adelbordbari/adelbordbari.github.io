@@ -484,6 +484,33 @@ async function testPersianPost(cdp, baseUrl) {
     assert.equal(title.direction, 'rtl', `${path} Persian title must render RTL`);
     assert.match(title.font, /Vazirmatn/, `${path} Persian title must use Vazirmatn`);
   }
+
+  const farsiIndexPage = await openPage(cdp, `${baseUrl}/farsi/`, 1440, 1000);
+  let collectionLabels;
+  try {
+    collectionLabels = await farsiIndexPage.evaluate(`(() => {
+      const elements = {
+        nav: document.querySelector('.site-nav a[href="/farsi/"] span'),
+        eyebrow: document.querySelector('.page-header .utility-label span[lang="fa"]'),
+        title: document.querySelector('.page-header h1'),
+      };
+      return Object.fromEntries(Object.entries(elements).map(([name, element]) => [name, {
+        text: element && element.textContent.trim(),
+        lang: element && element.lang,
+        dir: element && element.dir,
+        font: element && getComputedStyle(element).fontFamily,
+      }]));
+    })()`);
+  } finally {
+    await farsiIndexPage.close();
+  }
+
+  for (const [name, label] of Object.entries(collectionLabels)) {
+    assert.equal(label.text, 'فارسی', `Farsi collection ${name} must contain the Persian label`);
+    assert.equal(label.lang, 'fa', `Farsi collection ${name} must declare its language`);
+    assert.equal(label.dir, 'rtl', `Farsi collection ${name} must declare RTL direction`);
+    assert.match(label.font, /Vazirmatn/, `Farsi collection ${name} must use Vazirmatn`);
+  }
 }
 
 async function main() {

@@ -3,8 +3,14 @@
   {%- assign node = site.pages | where: "name", item.file | first -%}
   {%- assign url = item.url | default: node.url -%}
   {%- assign title = item.title | default: node.title -%}
+  {%- assign language = node.lang -%}
+  {%- if language == 'fa' or language == 'ar' or language == 'he' -%}
+    {%- assign direction = 'rtl' -%}
+  {%- else -%}
+    {%- assign direction = 'ltr' -%}
+  {%- endif -%}
   <a href="{{ url | relative_url }}" {% if url == page.url %}class="selected" aria-current="page"{% endif %}>
-    <span>{{ title }}</span>
+    <span{% if language %} lang="{{ language }}" dir="{{ direction }}"{% endif %}>{{ title }}</span>
   </a>
 {%- endfor -%}
 </nav>

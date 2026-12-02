@@ -3,8 +3,44 @@ layout: default
 title: "Home"
 ---
 
-{% if site.show_excerpts %}
-  {% include home.html %}
-{% else %}
-  {% include archive.html title="Posts" %}
-{% endif %}
+<div class="bento-grid">
+  {% comment %} Row 1: Identity and some navigation {% endcomment %}
+  <a href="{{ "/about/" | relative_url }}" class="bento-tile bento-tile--small bento-tile--dark">
+    <div class="bento-tile__content">
+      <h3 class="bento-tile__title">Adel B.</h3>
+      <p class="bento-tile__subtitle">Software Engineer</p>
+    </div >
+  </a>
+  
+  {% for item in site.navigation %}
+    {% if item.file != "index.html" %}
+      {% assign node = site.pages | where: "name", item.file | first %}
+      {% assign variant = "small" %}
+      {% if item.file == "code.md" or item.file == "projects.md" %}
+        {% assign variant = "lime" %}
+      {% elsif item.file == "theater.md" or item.file == "comics.md" or item.file == "album.md" %}
+        {% assign variant = "purple" %}
+      {% endif %}
+      {% assign target_url = item.url | default: item.file %}
+      {% include bento-tile.html title=item.title icon=item.icon url=target_url variant=variant %}
+    {% endif %}
+  {% endfor %}
+
+  {% comment %} Row 2-3: Main Feed {% endcomment %}
+  <div class="bento-tile bento-tile--large">
+    <h2 style="margin-bottom: 1.5rem; margin-top: 0;">Latest Entries</h2>
+    <div class="bento-feed-container">
+      {% include home.html %}
+    </div >
+  </div >
+
+  {% comment %} Row 4: More navigation/social (using external) {% endcomment %}
+  {% for item in site.external %}
+    {% assign target_url = item.url | default: item.file %}
+    {% assign variant = "small" %}
+    {% if item.title == "Github" %}
+       {% assign variant = "dark" %}
+    {% endif %}
+    {% include bento-tile.html title=item.title icon=item.icon url=target_url variant=variant %}
+  {% endfor %}
+</div >
