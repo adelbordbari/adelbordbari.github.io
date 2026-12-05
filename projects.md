@@ -52,20 +52,22 @@ Things I have designed and built. Some are finished; some are still becoming.
     <div class="catalog-row" role="row">
       <span class="project-type" role="cell" data-label="Type">Film visualization<small>Archived experiment</small></span>
       <span class="project-entry" role="cell" data-label="Project">
-        <a class="project-entry__title" href="https://github.com/adelbordbari/framez">Framez</a>
+        <a class="project-entry__title" href="/projects/framez/">Framez</a>
         <span>Compresses sampled movie frames into chronological strips: a visual fingerprint of a film.</span>
       </span>
       <span class="project-actions" role="cell" data-label="Open">
+        <a href="/projects/framez/" aria-label="Read about Framez">Read</a>
         <a href="https://github.com/adelbordbari/framez" aria-label="View Framez source on GitHub">Source</a>
       </span>
     </div>
     <div class="catalog-row" role="row">
       <span class="project-type" role="cell" data-label="Type">Social reading<small>Archived prototype</small></span>
       <span class="project-entry" role="cell" data-label="Project">
-        <a class="project-entry__title" href="https://github.com/adelbordbari/genjenius">Genjenius</a>
+        <a class="project-entry__title" href="/projects/genjenius/">Genjenius</a>
         <span>A Persian social reading prototype with passage-level notes, profiles, follows, and personal feeds.</span>
       </span>
       <span class="project-actions" role="cell" data-label="Open">
+        <a href="/projects/genjenius/" aria-label="Read about Genjenius">Read</a>
         <a href="https://github.com/adelbordbari/genjenius" aria-label="View Genjenius source on GitHub">Source</a>
       </span>
     </div>

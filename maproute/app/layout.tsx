@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   applicationName: "Atlas Run",
   authors: [{ name: "Adel Bordbari", url: "https://adelbordbari.github.io/" }],
   alternates: { canonical: "https://adelbordbari.github.io/projects/atlas-run/" },
+  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {

@@ -93,6 +93,12 @@ grep -q '5 selected projects' projects.md
 grep -q 'adelbordbari/pyviz' projects.md
 grep -q 'adelbordbari/framez' projects.md
 grep -q 'adelbordbari/genjenius' projects.md
+grep -q 'href="/projects/framez/"' projects.md
+grep -q 'href="/projects/genjenius/"' projects.md
+grep -q 'github.com/adelbordbari/framez' projects/framez.md
+grep -q 'github.com/adelbordbari/genjenius' projects/genjenius.md
+grep -q 'icons: { icon: "/favicon.ico" }' maproute/app/layout.tsx
+test ! -e maproute/app/icon.svg
 grep -q 'title: "Recovering 19 GB from Docker"' _code/2026-12-05-recovering-19gb-from-docker.md
 grep -q 'No containers were removed or restarted.' _code/2026-12-05-recovering-19gb-from-docker.md
 if grep -qi 'cafejobz' _code/2026-12-05-recovering-19gb-from-docker.md; then
@@ -248,6 +254,8 @@ if command -v bundle >/dev/null 2>&1; then
   test -f _site/theater/the-last-performance/index.html
   test -f _site/assets/audio/silent-libretto/the-last-performance.mp3
   test -f _site/about/index.html
+  test -f _site/projects/framez/index.html
+  test -f _site/projects/genjenius/index.html
   test -f _site/feed.xml
   grep -q 'site-cover' _site/index.html
   grep -q 'site-cover__primary' _site/index.html
@@ -277,6 +285,12 @@ if command -v bundle >/dev/null 2>&1; then
   grep -q 'Paint the Code' _site/projects/index.html
   grep -q 'Framez' _site/projects/index.html
   grep -q 'Genjenius' _site/projects/index.html
+  grep -q 'href="/projects/framez/"' _site/projects/index.html
+  grep -q 'href="/projects/genjenius/"' _site/projects/index.html
+  grep -q 'View the source and sample images on GitHub' _site/projects/framez/index.html
+  grep -q 'View the Genjenius source on GitHub' _site/projects/genjenius/index.html
+  grep -q '<link rel="icon" href="/favicon.ico"' _site/projects/atlas-run/index.html
+  ! grep -q '/projects/atlas-run/icon.svg' _site/projects/atlas-run/index.html
   grep -q 'The Last Performance' _site/theater/index.html
   grep -q 'data-silent-libretto' _site/theater/the-last-performance/index.html
   grep -q 'The theatre is empty' _site/theater/the-last-performance/index.html

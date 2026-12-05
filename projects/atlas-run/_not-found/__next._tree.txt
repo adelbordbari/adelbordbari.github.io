@@ -2,4 +2,4 @@
 :HL["/assets/css/index.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"BO348LqSZy6keN0K5Xbr6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"qG75IpYzL19rukGz0VLLX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
