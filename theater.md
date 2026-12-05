@@ -2,6 +2,7 @@
 layout: page
 title: Theater
 permalink: /theater/
+navigation_group: stories
 description: Instrumental stories for orchestra, revealed through a few carefully timed words.
 ---
 

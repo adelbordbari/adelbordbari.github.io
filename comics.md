@@ -2,6 +2,7 @@
 layout: page
 title: Comics
 permalink: /comics/
+navigation_group: stories
 collection_name: comics
 pagination_base: /comics/
 current_page: 1

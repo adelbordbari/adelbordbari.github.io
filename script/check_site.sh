@@ -24,10 +24,13 @@ grep -q 'include relative-date.html' _includes/meta.html
 grep -q 'include reading-time.html' _includes/meta.html
 grep -q 'include reading-progress.html' _layouts/post.html
 grep -q 'class="reading-region prose" lang="{{ content_language }}" dir="{{ content_direction }}"' _layouts/post.html
+grep -q 'class="page-content" lang="{{ content_language }}" dir="{{ content_direction }}"' _layouts/page.html
+grep -q 'post-content comic-post" lang="{{ content_language }}" dir="{{ content_direction }}"' _layouts/comic.html
 grep -q 'lang="en" dir="ltr"' _includes/relative-date.html
 grep -q 'per_page: 100' code.md
 grep -q 'per_page: 100' farsi.md
 grep -q 'collection_name: farsi' farsi.md
+grep -q 'document_dir: rtl' farsi.md
 grep -q 'site.farsi' _includes/simple-collection-index.html
 grep -q 'open.spotify.com/artist/6DURi8sSjUQLijYlINTbuo' about.md
 grep -q 'per_page: 100' etc.md
@@ -79,6 +82,15 @@ grep -q 'comic-card__number' _includes/comic-index.html
 grep -q 'about-lede' about.md
 grep -q 'contact-ledger' about.md
 grep -q 'religiously proud of my playlists' about.md
+grep -q 'file: "stories.md", icon: book-open, group: stories' _config.yml
+grep -q 'navigation_group: stories' stories.md
+grep -q 'navigation_group: stories' theater.md
+grep -q 'navigation_group: stories' comics.md
+grep -q "collection_icons = 'comments,theater-masks'" assets/fontawesome/icons.svg
+grep -q '5 selected projects' projects.md
+grep -q 'adelbordbari/pyviz' projects.md
+grep -q 'adelbordbari/framez' projects.md
+grep -q 'adelbordbari/genjenius' projects.md
 grep -q '\.about-lede' _sass/classes.sass
 grep -q '\.contact-ledger' _sass/classes.sass
 grep -q 'font-variant-numeric: tabular-nums' _sass/classes.sass
@@ -218,6 +230,7 @@ if command -v bundle >/dev/null 2>&1; then
   test -f _site/album/index.html
   test -f _site/album/artists/index.html
   test -f _site/comics/index.html
+  test -f _site/stories/index.html
   test -f _site/theater/index.html
   test -f _site/theater/the-last-performance/index.html
   test -f _site/assets/audio/silent-libretto/the-last-performance.mp3
@@ -238,6 +251,17 @@ if command -v bundle >/dev/null 2>&1; then
   grep -q 'class="reading-progress"' _site/code/paint-the-code/index.html
   grep -q '>Theater<' _site/index.html
   grep -q 'View all Theater entries' _site/index.html
+  grep -q 'href="/stories/" class="selected" aria-current="page"' _site/stories/index.html
+  grep -q 'href="/stories/" class="selected" aria-current="page"' _site/theater/index.html
+  grep -q 'href="/stories/" class="selected" aria-current="page"' _site/comics/index.html
+  grep -q 'class="page-content" lang="en" dir="ltr"' _site/stories/index.html
+  grep -q 'class="page-content" lang="fa" dir="rtl"' _site/farsi/index.html
+  ! grep -R -q 'dir="/' _site --include='*.html'
+  grep -q 'id="theater-masks"' _site/assets/fontawesome/icons.svg
+  grep -q 'id="comments"' _site/assets/fontawesome/icons.svg
+  grep -q 'Paint the Code' _site/projects/index.html
+  grep -q 'Framez' _site/projects/index.html
+  grep -q 'Genjenius' _site/projects/index.html
   grep -q 'The Last Performance' _site/theater/index.html
   grep -q 'data-silent-libretto' _site/theater/the-last-performance/index.html
   grep -q 'The theatre is empty' _site/theater/the-last-performance/index.html

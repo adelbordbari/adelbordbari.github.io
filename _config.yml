@@ -1,6 +1,6 @@
 title: "Adel B."
 author: "adel"
-description: "A personal notebook for code, albums, comics, reviews, and occasional rants."
+description: "A personal notebook for software, records, stories, reviews, and occasional rants."
 url: "https://adelbordbari.github.io"
 baseurl: ""
 permalink: /:title/
@@ -21,8 +21,7 @@ navigation:                # accepts {file, title, url, icon, sidebaricon}
   - {file: "index.html", icon: home}
   - {file: "code.md", icon: code}
   - {file: "album.md", icon: music}
-  - {file: "theater.md", title: "Theater"}
-  - {file: "comics.md", icon: comments}
+  - {file: "stories.md", icon: book-open, group: stories}
   - {file: "farsi.md", icon: language}
   - {file: "etc.md", icon: asterisk}
   - {file: "projects.md", title: "Projects"}

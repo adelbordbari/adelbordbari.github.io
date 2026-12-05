@@ -5,8 +5,16 @@ layout: default
 {% assign backstory_text = content | strip_html | strip -%}
 {% assign has_backstory = false -%}
 {% if backstory_text != "" %}{% assign has_backstory = true %}{% endif -%}
+{% assign content_language = page.lang | default: site.lang | default: "en" -%}
+{% if page.document_dir -%}
+  {% assign content_direction = page.document_dir -%}
+{% elsif content_language == "fa" or content_language == "ar" or content_language == "he" -%}
+  {% assign content_direction = "rtl" -%}
+{% else -%}
+  {% assign content_direction = "ltr" -%}
+{% endif -%}
 {% if has_backstory %}{% include reading-progress.html %}{% endif %}
-<article class="post-content comic-post" lang="{{ page.lang | default: site.lang }}" dir="{{ page.dir | default: page_direction }}">
+<article class="post-content comic-post" lang="{{ content_language }}" dir="{{ content_direction }}">
   {% include meta.html post=page content=content show_reading_time=has_backstory %}
   <figure class="post-cover comic-post__figure">
     <img class="post-cover__image" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
