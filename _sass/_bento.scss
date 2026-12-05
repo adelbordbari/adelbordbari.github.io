@@ -1,27 +1,27 @@
-$font-size: 1rem !default
-$font-weight: 400 !default
-$font-family-display: "PT Serif", Georgia, serif !default
-$font-family-ui: "PT Sans", Arial, sans-serif !default
-$font-family-mono: "Departure Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace !default
-$font-family-code: $font-family-mono !default
-$font-family-fa: "Vazirmatn", Tahoma, sans-serif !default
-$font-family-sans: "PT Sans", Arial, sans-serif !default
-$font-family-serif: "PT Serif", Georgia, serif !default
-$heading-weight: 400 !default
-$line-height: 1.68 !default
+$font-size: 1rem !default;
+$font-weight: 400 !default;
+$font-family-display: "PT Serif", Georgia, serif !default;
+$font-family-ui: "PT Sans", Arial, sans-serif !default;
+$font-family-mono: "Departure Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace !default;
+$font-family-code: $font-family-mono !default;
+$font-family-fa: "Vazirmatn", Tahoma, sans-serif !default;
+$font-family-sans: "PT Sans", Arial, sans-serif !default;
+$font-family-serif: "PT Serif", Georgia, serif !default;
+$heading-weight: 400 !default;
+$line-height: 1.68 !default;
 
 // New Bento Palette
-$color-bg: #fdfcf0 // Creamy White (approximate)
-$color-ink: #1a1a1a // Very Dark
-$color-purple: #7d39eb
-$color-lime: #c6ff33
+$color-bg: #fdfcf0; // Creamy White (approximate)
+$color-ink: #1a1a1a; // Very Dark
+$color-purple: #7d39eb;
+$color-lime: #c6ff33;
 
-$paper: $color-bg !default
-$ink: $color-ink !default
-$accent: $color-purple !default
+$paper: $color-bg !default;
+$ink: $color-ink !default;
+$accent: $color-purple !default;
 
-$radius: 12px !default
-$grid-gap: 1rem
+$radius: 12px !default;
+$grid-gap: 1rem;
 
 // Layout
 .bento-grid {
@@ -128,4 +128,3 @@ $grid-gap: 1rem
     }
   }
 }
-

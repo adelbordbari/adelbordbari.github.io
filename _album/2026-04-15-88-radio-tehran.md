@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 88
+title: "88"
 year: 2010
 artist: Radio Tehran
 rating: ★★★☆☆
