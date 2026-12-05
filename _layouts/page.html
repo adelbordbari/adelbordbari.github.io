@@ -1,16 +1,10 @@
 ---
 layout: default
 ---
-{% assign title_language = page.lang | default: site.lang | default: 'en' %}
-{% if title_language == 'fa' or title_language == 'ar' or title_language == 'he' %}
-  {% assign title_direction = 'rtl' %}
-{% else %}
-  {% assign title_direction = 'ltr' %}
-{% endif %}
-<article class="page-content" lang="{{ site.lang | default: 'en' }}" dir="ltr">
+<article class="page-content" lang="{{ page.lang | default: site.lang }}" dir="{{ page.dir | default: page_direction }}">
   <header class="page-header">
-    <span class="utility-label">Filed section / <span lang="{{ title_language }}" dir="{{ title_direction }}">{{ page.title }}</span></span>
-    <h1 lang="{{ title_language }}" dir="{{ title_direction }}">{{ page.title }}</h1>
+    <span class="utility-label">Filed section / {{ page.title }}</span>
+    <h1>{{ page.title }}</h1>
   </header>
   <div class="prose">
     {{ content }}

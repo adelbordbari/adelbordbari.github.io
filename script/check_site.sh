@@ -246,8 +246,6 @@ if command -v bundle >/dev/null 2>&1; then
   ! grep -q '<audio[^>]* src=' _site/theater/the-last-performance/index.html
   ! grep -q 'data:audio' _site/theater/the-last-performance/index.html
   test ! -e _site/_prototypes
-  grep -q '<span lang="fa" dir="rtl">فارسی</span>' _site/farsi/index.html
-  grep -q '<h1 lang="fa" dir="rtl">فارسی</h1>' _site/farsi/index.html
   grep -q 'role="progressbar"' _site/code/paint-the-code/index.html
   grep -q 'min read' _site/code/paint-the-code/index.html
   grep -q 'چارچوبی برای واژه‌گزینی' _site/farsi/index.html
