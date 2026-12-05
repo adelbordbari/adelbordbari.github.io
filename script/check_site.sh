@@ -106,14 +106,17 @@ test -f assets/js/persian-content.js
 test -f assets/js/feed-layout.js
 test -f assets/fonts/DepartureMono-Regular.woff2
 grep -q 'font-family: "Departure Mono"' _sass/font.sass
-grep -q '\$paper: #f3f1e8' _sass/index.sass
-grep -q '\$sheet: #ebe8dd' _sass/index.sass
-grep -q '\$raised: #e2ded0' _sass/index.sass
-grep -q '\$ink: #171714' _sass/index.sass
-grep -q '\$muted: #68645c' _sass/index.sass
-grep -q '\$rule: #c7c1b3' _sass/index.sass
-grep -q '\$rule-strong: #716b61' _sass/index.sass
-grep -q '\$accent-red: #171714' _sass/index.sass
+grep -q '\$paper: #f8ead8' _sass/index.sass
+grep -q '\$sheet: #f3ddc2' _sass/index.sass
+grep -q '\$raised: #f3a5b3' _sass/index.sass
+grep -q '\$ink: #191919' _sass/index.sass
+grep -q '\$muted: #635b52' _sass/index.sass
+grep -q '\$rule: #d7bea0' _sass/index.sass
+grep -q '\$rule-strong: #191919' _sass/index.sass
+grep -q '\$accent-red: #f43b32' _sass/index.sass
+grep -q '\$accent-yellow: #f7cb2d' _sass/index.sass
+grep -q '\$accent-blue: #2694b6' _sass/index.sass
+grep -q '\$accent-magenta: #f3a5b3' _sass/index.sass
 grep -q '\$gallery-paper: \$paper' _sass/index.sass
 grep -q '\$gallery-ink: \$ink' _sass/index.sass
 grep -q '\$radius-soft: 0' _sass/index.sass
@@ -245,10 +248,10 @@ if command -v bundle >/dev/null 2>&1; then
   grep -q 'Perhaps if I make myself write I shall find out what is wrong with me.' _site/index.html
   grep -q 'catalog-kind' _site/index.html
   ! grep -q -E 'cover-specs|specimen-grid' _site/index.html
-  grep -q 'post-header__meta' _site/code/paint-the-code/index.html
+  grep -q 'post-header__meta' _site/code/2025-12-03-paint-the-code/index.html
   grep -q 'class="relative-time"' _site/index.html
   grep -q 'class="reading-time"' _site/code/index.html
-  grep -q 'class="reading-progress"' _site/code/paint-the-code/index.html
+  grep -q 'class="reading-progress"' _site/code/2025-12-03-paint-the-code/index.html
   grep -q '>Theater<' _site/index.html
   grep -q 'View all Theater entries' _site/index.html
   grep -q 'href="/stories/" class="selected" aria-current="page"' _site/stories/index.html
@@ -270,16 +273,16 @@ if command -v bundle >/dev/null 2>&1; then
   ! grep -q '<audio[^>]* src=' _site/theater/the-last-performance/index.html
   ! grep -q 'data:audio' _site/theater/the-last-performance/index.html
   test ! -e _site/_prototypes
-  grep -q 'role="progressbar"' _site/code/paint-the-code/index.html
-  grep -q 'min read' _site/code/paint-the-code/index.html
+  grep -q 'role="progressbar"' _site/code/2025-12-03-paint-the-code/index.html
+  grep -q 'min read' _site/code/2025-12-03-paint-the-code/index.html
   grep -q 'چارچوبی برای واژه‌گزینی' _site/farsi/index.html
   grep -q 'class="reading-region prose" lang="fa" dir="rtl"' _site/farsi/2026-11-07-rephrasing/index.html
   ! grep -q 'چارچوبی برای واژه‌گزینی' _site/etc/index.html
   test ! -e _site/etc/2026-11-07-rephrasing/index.html
-  grep -q 'reader-context.js' _site/code/paint-the-code/index.html
-  grep -q 'mermaid-diagrams.mjs' _site/code/paint-the-code/index.html
-  grep -q 'cdn.jsdelivr.net/npm/mermaid' _site/code/paint-the-code/index.html
-  ! grep -q -E '>Kind<|>Class<|>Project<|>Article<|>Status<|>Stack<' _site/code/paint-the-code/index.html
+  grep -q 'reader-context.js' _site/code/2025-12-03-paint-the-code/index.html
+  grep -q 'mermaid-diagrams.mjs' _site/code/2025-12-03-paint-the-code/index.html
+  grep -q 'cdn.jsdelivr.net/npm/mermaid' _site/code/2025-12-03-paint-the-code/index.html
+  ! grep -q -E '>Kind<|>Class<|>Project<|>Article<|>Status<|>Stack<' _site/code/2025-12-03-paint-the-code/index.html
   grep -q 'artist-index' _site/album/artists/index.html
   grep -q 'The Smiths' _site/album/artists/index.html
   grep -q 'rel="canonical"' _site/index.html
@@ -299,8 +302,12 @@ if command -v bundle >/dev/null 2>&1; then
   fi
 
   EDITORIAL_CSS_PATH=_site/assets/css/index.css node script/test_editorial_identity.js
-  grep -qi '#f3f1e8' _site/assets/css/index.css
-  grep -qi '#171714' _site/assets/css/index.css
+  grep -qi '#f8ead8' _site/assets/css/index.css
+  grep -qi '#191919' _site/assets/css/index.css
+  grep -qi '#f43b32' _site/assets/css/index.css
+  grep -qi '#f7cb2d' _site/assets/css/index.css
+  grep -qi '#2694b6' _site/assets/css/index.css
+  grep -qi '#f3a5b3' _site/assets/css/index.css
   grep -q 'Departure Mono' _site/assets/css/index.css
 else
   echo "Bundler is unavailable; skipped generated-site checks." >&2

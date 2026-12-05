@@ -12,11 +12,11 @@ body.is-home
   color: $ink
 
 *::selection
-  background: $ink
-  color: $paper
+  background: $accent-blue
+  color: $ink
 
 *:focus-visible
-  outline: 2px solid $ink
+  outline: 2px solid $accent-red
   outline-offset: 3px
 
 .skip-link
@@ -80,7 +80,8 @@ figcaption
 blockquote
   padding: 1rem 1.1rem
   border: 1px solid $ink
-  border-left: .45rem solid $ink
+  border-left: .45rem solid $accent-red
+  background: $raised
   color: $ink
   font-family: $font-family-serif
   font-size: 1.05rem
@@ -89,7 +90,7 @@ blockquote
 \:not(pre) > code
   border: 1px solid $rule-strong
   border-radius: 0
-  background: $sheet
+  background: $accent-yellow
   color: $ink
 
 pre
@@ -108,8 +109,8 @@ th, td
   border-color: $ink
 
 th
-  background: $ink
-  color: $paper
+  background: $accent-blue
+  color: $ink
   border-top-color: $ink
   letter-spacing: .08em
   text-transform: uppercase
@@ -212,6 +213,7 @@ input, textarea, select
 
 .site-footer
   border-top: 2px solid $ink
+  background: $raised
   color: $muted
 
 .site-identity,
@@ -233,8 +235,8 @@ input, textarea, select
 .site-identity__label
   width: fit-content
   padding: .18rem .32rem
-  background: $ink
-  color: $paper
+  background: $accent-blue
+  color: $ink
 
 .title
   font-family: $font-family-mono
@@ -265,9 +267,9 @@ input, textarea, select
 .site-nav a.selected,
 .site-footer .site-nav a:hover,
 .site-footer .site-nav a.selected
-  background: $ink
-  color: $paper
-  box-shadow: 2px 2px 0 $rule-strong
+  background: $accent-red
+  color: $ink
+  box-shadow: 2px 2px 0 $accent-blue
   transform: translate(-1px, -1px)
 
 .site-nav a::after
@@ -283,6 +285,7 @@ input, textarea, select
 .site-footer__copy .utility-label
   padding: .22rem .35rem
   border: 1px solid $ink
+  background: $accent-yellow
 
 // Homepage cover
 .site-cover
@@ -293,11 +296,11 @@ input, textarea, select
   min-height: 32rem
   border: 2px solid $ink
   border-radius: 0
-  background: $paper
+  background: $accent-yellow
   color: $ink
 
 .is-home .site-cover
-  background: $paper
+  background: $accent-yellow
 
 .site-cover::before
   inset: 0
@@ -308,7 +311,7 @@ input, textarea, select
   inset: auto 0 0 0
   height: 4rem
   border: 0
-  background-color: transparent
+  background-color: $accent-red
   background-image: radial-gradient(circle, $ink 0 1.3px, transparent 1.5px)
   background-position: 0 100%
   background-size: 6px 6px
@@ -324,13 +327,14 @@ input, textarea, select
   gap: 1rem
   padding: clamp(1.4rem, 3vw, 2.5rem) clamp(1.2rem, 3vw, 2.3rem) 5.5rem
   border-left: 1px solid $ink
-  background: $sheet
+  background: $accent-blue
   color: $ink
 
 .site-cover__primary .utility-label
   width: fit-content
   padding: .3rem .45rem
   border: 1px solid $ink
+  background: $raised
   color: $ink
 
 .site-cover__calibration,
@@ -375,8 +379,8 @@ input, textarea, select
   width: fit-content
   margin-top: .9rem
   padding: .25rem .4rem
-  background: $ink
-  color: $paper
+  background: $accent-red
+  color: $ink
   font-family: $font-family-mono
   font-size: .62rem
   letter-spacing: .1em
@@ -432,7 +436,7 @@ input, textarea, select
 
 .catalog-row:not(.catalog-row--head):hover
   border-color: $ink
-  background: $sheet
+  background: $accent-yellow
   transform: translateX(2px)
 
 .catalog-row > *
@@ -454,17 +458,29 @@ input, textarea, select
 .catalog-row--head
   min-height: 2.2rem
   border: 0
-  background: $ink
-  color: $paper
+  background: $accent-blue
+  color: $ink
   font-size: .61rem
   letter-spacing: .1em
 
 .catalog-row--head > *
-  border-right-color: $paper
+  border-right-color: $ink
 
 .catalog-kind .icon
   width: .9rem
   height: .9rem
+
+.catalog-row:not(.catalog-row--head):nth-child(4n + 2) .catalog-kind
+  background: $raised
+
+.catalog-row:not(.catalog-row--head):nth-child(4n + 3) .catalog-kind
+  background: $accent-yellow
+
+.catalog-row:not(.catalog-row--head):nth-child(4n + 4) .catalog-kind
+  background: $accent-blue
+
+.catalog-row:not(.catalog-row--head):nth-child(4n + 5) .catalog-kind
+  background: $accent-red
 
 // Stories hub
 .stories-index
@@ -486,7 +502,7 @@ input, textarea, select
   transition: background-color .08s steps(2, end), transform .08s steps(2, end)
 
 .story-card:hover
-  background: $sheet
+  background: $accent-yellow
   color: $ink
   transform: translate(-2px, -2px)
 
@@ -526,6 +542,12 @@ input, textarea, select
 
 .story-card__arrow
   font-family: $font-family-mono
+
+.story-card:first-child
+  background: $raised
+
+.story-card:last-child
+  background: $accent-blue
 
 // Project showcase rows
 .project-catalog .catalog-row
@@ -572,6 +594,12 @@ input, textarea, select
 
 .project-actions a::after
   content: " ->"
+
+.project-catalog .catalog-row:not(.catalog-row--head) .project-type
+  background: $accent-yellow
+
+.project-catalog .catalog-row:not(.catalog-row--head) .project-actions
+  background: $raised
 
 @media (max-width: 44rem)
   .stories-index
@@ -634,7 +662,10 @@ input, textarea, select
 
 .utility-module::before
   height: .42rem
-  background: $ink
+  background: $accent-blue
+
+.utility-module:nth-child(even)::before
+  background: $accent-red
 
 .utility-module > .utility-label
   margin: .2rem 0 1rem
@@ -678,7 +709,7 @@ input, textarea, select
   overflow: visible
   border: 2px solid $ink
   border-radius: 0
-  background: $paper
+  background: $accent-yellow
   color: $ink
   box-shadow: none
 
@@ -703,6 +734,9 @@ input, textarea, select
   font-size: .64rem
   letter-spacing: .08em
   text-transform: uppercase
+
+.post-header
+  background: $raised
 
 .post-header__meta > * + *::before
   content: "/"
@@ -736,11 +770,14 @@ input, textarea, select
 
 .collection-row:hover
   border-color: $ink
-  background: $sheet
+  background: $accent-yellow
   transform: translateX(2px)
 
 .collection-row > *
   border-right-color: $ink
+
+.collection-row > :first-child
+  background: $raised
 
 .collection-row__title
   font-family: $font-family-mono
@@ -779,7 +816,7 @@ input, textarea, select
 
 .album-item__specs
   border: 1px solid $ink
-  background: $sheet
+  background: $accent-yellow
   font-family: $font-family-mono
 
 .album-item__specs div
@@ -825,8 +862,8 @@ input, textarea, select
 
 .pagination a:hover,
 .pagination .is-current
-  background: $ink
-  color: $paper
+  background: $accent-red
+  color: $ink
   transform: translate(-1px, -1px)
 
 .pagination .is-disabled
@@ -921,7 +958,7 @@ input, textarea, select
 .about-lede
   border: 2px solid $ink
   border-radius: 0
-  background: $paper
+  background: $raised
   color: $ink
   font-family: $font-family-mono
   font-size: 1.9rem
@@ -944,6 +981,7 @@ input, textarea, select
 
 .contact-ledger__label
   color: $ink
+  background: $accent-yellow
   font-family: $font-family-mono
   font-size: .62rem
   letter-spacing: .1em
@@ -982,7 +1020,7 @@ input, textarea, select
   background: $rule
 
 .reading-progress__fill
-  background: $ink
+  background: $accent-red
 
 .post-cover
   padding: .35rem
@@ -998,7 +1036,7 @@ input, textarea, select
   color: #9d9a91
 
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt
-  color: #f3f1e8
+  color: $paper
   font-weight: 700
 
 .highlight .s, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .s1, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .ss
