@@ -34,6 +34,8 @@ grep -q 'document_dir: rtl' farsi.md
 grep -q 'site.farsi' _includes/simple-collection-index.html
 grep -q 'open.spotify.com/artist/6DURi8sSjUQLijYlINTbuo' about.md
 grep -q 'per_page: 100' etc.md
+test -f _etc/2026-11-21-silent-libretto.md
+test ! -e _etc/2026-11-21-silent-libretto
 grep -q 'total_pages > 1' _includes/pagination.html
 if grep -q 'total_pages > 0' _includes/pagination.html; then
   echo "Pagination must not render for single-page sections." >&2
@@ -237,6 +239,7 @@ if command -v bundle >/dev/null 2>&1; then
   test -f _site/code/2026-12-05-recovering-19gb-from-docker/index.html
   test -f _site/farsi/index.html
   test -f _site/etc/index.html
+  test -f _site/etc/2026-11-21-silent-libretto/index.html
   test -f _site/album/index.html
   test -f _site/album/artists/index.html
   test -f _site/comics/index.html
@@ -288,6 +291,9 @@ if command -v bundle >/dev/null 2>&1; then
   grep -q 'class="reading-region prose" lang="fa" dir="rtl"' _site/farsi/2026-11-07-rephrasing/index.html
   ! grep -q 'چارچوبی برای واژه‌گزینی' _site/etc/index.html
   test ! -e _site/etc/2026-11-07-rephrasing/index.html
+  grep -q '<h2 id="preface">Preface</h2>' _site/etc/2026-11-21-silent-libretto/index.html
+  grep -q '<strong>Silent Libretto</strong>' _site/etc/2026-11-21-silent-libretto/index.html
+  ! grep -q '## Preface' _site/etc/2026-11-21-silent-libretto/index.html
   grep -q 'reader-context.js' _site/code/2025-12-03-paint-the-code/index.html
   grep -q 'mermaid-diagrams.mjs' _site/code/2025-12-03-paint-the-code/index.html
   grep -q 'cdn.jsdelivr.net/npm/mermaid' _site/code/2025-12-03-paint-the-code/index.html

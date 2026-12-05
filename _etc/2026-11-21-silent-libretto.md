@@ -1,6 +1,7 @@
 ---
 title: "Silent Libretto: Can Music Tell a Story?"
 layout: "post"
+permalink: /etc/2026-11-21-silent-libretto/
 ---
 
 ## Preface
