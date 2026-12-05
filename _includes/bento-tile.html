@@ -1,7 +1,7 @@
 <a href="{{ include.url | relative_url }}" class="bento-tile bento-tile--{{ include.variant | default: 'small' }}">
   {% if include.icon %}
     <div class="bento-tile__icon">
-      <svg class="icon"><use xlink:href="{{ \"/assets/fontawesome/icons.svg\" | relative_url }}#{{ include.icon }}"></use></svg>
+      <svg class="icon"><use xlink:href="{{ "/assets/fontawesome/icons.svg" | relative_url }}#{{ include.icon }}"></use></svg>
     </div>
   {% endif %}
   <div class="bento-tile__content">

@@ -2,7 +2,7 @@
 {% for post in posts %}
   <div class="bento-feed-item">
     <div class="bento-feed-item__meta">
-       {{ post.date | date: "%B %d, %Y" }}
+       {% include relative-date.html date=post.date %}
     </div>
     <a href="{{ post.url | relative_url }}" class="bento-feed-item__title">
        {{ post.title }}

@@ -2,20 +2,18 @@
   Renders bento navigation tiles.
   Uses `include.menu` which should be `site.navigation` or similar.
 {% endcomment %}
-<div class="bento-grid">
-  {% for item in include.menu %}
-    {% assign node = site.pages | where: "name", item.file | first %}
-    {% if node %}
-      <a href="{{ item.url | default: node.url | relative_url }}" class="bento-tile bento-tile--small">
-        {% if item.icon %}
-          <div class="bento-tile__icon">
-            <svg class="icon"><use xlink:href="{{ \"/assets/fontawesome/icons.svg\" | relative_url }}#{{ item.icon }}"></use></svg>
-          </div>
-        {% endif %}
-        <div class="bento-tile__content">
-          <span class="bento-tile__title">{{ item.title | default: node.title }}</span>
+{% for item in include.menu %}
+  {% assign node = site.pages | where: "name", item.file | first %}
+  {% if node %}
+    <a href="{{ item.url | default: node.url | relative_url }}" class="bento-tile bento-tile--small">
+      {% if item.icon %}
+        <div class="bento-tile__icon">
+          <svg class="icon"><use xlink:href="{{ "/assets/fontawesome/icons.svg" | relative_url }}#{{ item.icon }}"></use></svg>
         </div>
-      </a>
-    {% endif %}
-  {% endfor %}
-</div>
+      {% endif %}
+      <div class="bento-tile__content">
+        <span class="bento-tile__title">{{ item.title | default: node.title }}</span>
+      </div>
+    </a>
+  {% endif %}
+{% endfor %}
