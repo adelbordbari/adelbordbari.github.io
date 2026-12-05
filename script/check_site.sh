@@ -91,6 +91,12 @@ grep -q '5 selected projects' projects.md
 grep -q 'adelbordbari/pyviz' projects.md
 grep -q 'adelbordbari/framez' projects.md
 grep -q 'adelbordbari/genjenius' projects.md
+grep -q 'title: "Recovering 19 GB from Docker"' _code/2026-12-05-recovering-19gb-from-docker.md
+grep -q 'No containers were removed or restarted.' _code/2026-12-05-recovering-19gb-from-docker.md
+if grep -qi 'cafejobz' _code/2026-12-05-recovering-19gb-from-docker.md; then
+  echo "Business-specific identifiers must not appear in the Docker cleanup post." >&2
+  exit 1
+fi
 grep -q '\.about-lede' _sass/classes.sass
 grep -q '\.contact-ledger' _sass/classes.sass
 grep -q 'font-variant-numeric: tabular-nums' _sass/classes.sass
@@ -228,6 +234,7 @@ if command -v bundle >/dev/null 2>&1; then
 
   test -f _site/index.html
   test -f _site/code/index.html
+  test -f _site/code/2026-12-05-recovering-19gb-from-docker/index.html
   test -f _site/farsi/index.html
   test -f _site/etc/index.html
   test -f _site/album/index.html
@@ -249,6 +256,8 @@ if command -v bundle >/dev/null 2>&1; then
   grep -q 'catalog-kind' _site/index.html
   ! grep -q -E 'cover-specs|specimen-grid' _site/index.html
   grep -q 'post-header__meta' _site/code/2025-12-03-paint-the-code/index.html
+  grep -q 'Recovering 19 GB from Docker' _site/code/2026-12-05-recovering-19gb-from-docker/index.html
+  grep -q '82 GB (85%) to 63 GB (65%)' _site/code/2026-12-05-recovering-19gb-from-docker/index.html
   grep -q 'class="relative-time"' _site/index.html
   grep -q 'class="reading-time"' _site/code/index.html
   grep -q 'class="reading-progress"' _site/code/2025-12-03-paint-the-code/index.html
