@@ -42,6 +42,21 @@ function cacheDom() {
   dom.mdToolBtns = document.querySelectorAll(".tool-btn");
 }
 
+function encodeUtf8Base64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function decodeBase64Utf8(base64) {
+  const binString = atob(base64.replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binString, (m) => m.codePointAt(0));
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -141,7 +156,7 @@ function parseFilename(path) {
 }
 
 function formatInline(text) {
-  return escapeHtml(text)
+  return String(text)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
@@ -185,6 +200,14 @@ function renderMarkdown(md) {
 function updatePreview() {
   if (!dom["md-preview"]) return;
   dom["md-preview"].innerHTML = renderMarkdown(dom["post-body"].value);
+  
+  const lang = dom["post-lang"].value;
+  const isRtl = lang === "fa" || lang === "ar" || lang === "he";
+  dom["md-preview"].dir = isRtl ? "rtl" : "ltr";
+  dom["md-preview"].lang = lang;
+  dom["post-body"].dir = isRtl ? "rtl" : "ltr";
+  dom["post-body"].lang = lang;
+
   updatePathPreview();
 }
 
@@ -252,7 +275,7 @@ async function loadAllPosts() {
           .map(async (item) => {
             try {
               const fileData = await ghFetch(`/contents/${item.path}?ref=${state.branch}`);
-              const rawContent = atob(fileData.content.replace(/\n/g, ""));
+              const rawContent = decodeBase64Utf8(fileData.content);
               const { metadata } = parseYamlFrontmatter(rawContent);
               const meta = parseFilename(item.path);
               state.contentCache.set(item.path, { sha: fileData.sha, rawContent, metadata });
@@ -306,7 +329,7 @@ async function selectPost(path) {
     let cached = state.contentCache.get(path);
     if (!cached) {
       const fileData = await ghFetch(`/contents/${path}?ref=${state.branch}`);
-      const rawContent = atob(fileData.content.replace(/\n/g, ""));
+      const rawContent = decodeBase64Utf8(fileData.content);
       cached = { sha: fileData.sha, rawContent };
     }
     const { metadata, body } = parseYamlFrontmatter(cached.rawContent);
@@ -366,7 +389,7 @@ async function savePost(ev) {
     if (artist) metadata.artist = artist;
 
     const fullContent = stringifyYamlFrontmatter(metadata, dom["post-body"].value);
-    const b64Content = btoa(unescape(encodeURIComponent(fullContent)));
+    const b64Content = encodeUtf8Base64(fullContent);
 
     const payload = {
       message: `${state.selectedPath ? "Update" : "Create"} post: ${title} (${isDraft ? "draft" : "published"})`,
