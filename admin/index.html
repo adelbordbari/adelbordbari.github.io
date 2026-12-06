@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel — Adel B.</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="identity">
+        <span class="eyebrow">Notebook Control</span>
+        <h1>Editorial Desk</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="repo-label" class="repo-tag" hidden></span>
+        <button id="btn-logout" class="btn btn-ghost" hidden>Sign Out</button>
+      </div>
+    </header>
+
+    <main id="auth-view" class="auth-container">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <span class="eyebrow">Restricted Access</span>
+        <h2 id="auth-title">Authenticate with GitHub</h2>
+        <p class="muted">
+          Paste a GitHub Personal Access Token (fine-grained or classic with
+          <code>Contents: Read and write</code> on this repository).
+          The token stays in your browser's <code>sessionStorage</code> and is never stored in the repository.
+        </p>
+        <form id="auth-form" class="auth-form">
+          <label for="pat-input">GitHub Token</label>
+          <input
+            type="password"
+            id="pat-input"
+            placeholder="github_pat_..."
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <label for="repo-input">Repository (<code>owner/repo</code>)</label>
+          <input
+            type="text"
+            id="repo-input"
+            value="adelbordbari/adelbordbari.github.io"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <p id="auth-error" class="error-msg" role="alert" hidden></p>
+          <button type="submit" id="btn-login" class="btn btn-primary">Connect Repository</button>
+        </form>
+      </section>
+    </main>
+
+    <section id="workspace-view" class="workspace" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <button id="btn-new-post" class="btn btn-primary btn-block">+ New Entry</button>
+        </div>
+
+        <div class="filters">
+          <div class="filter-group">
+            <label for="filter-collection">Collection</label>
+            <select id="filter-collection">
+              <option value="all">All Collections</option>
+              <option value="_posts">Journal (_posts)</option>
+              <option value="_etc">Et cetera (_etc)</option>
+              <option value="_code">Code (_code)</option>
+              <option value="_album">Album (_album)</option>
+              <option value="_comics">Comics (_comics)</option>
+              <option value="_farsi">Farsi (_farsi)</option>
+              <option value="_silent_libretto">Theater (_silent_libretto)</option>
+            </select>
+          </div>
+
+          <div class="filter-group status-tabs" role="group" aria-label="Filter by status">
+            <button type="button" class="tab-btn active" data-status="all">All</button>
+            <button type="button" class="tab-btn" data-status="published">Live</button>
+            <button type="button" class="tab-btn" data-status="draft">Drafts</button>
+          </div>
+
+          <input
+            type="search"
+            id="search-posts"
+            placeholder="Filter by title..."
+            aria-label="Search posts"
+          />
+        </div>
+
+        <div id="post-list" class="post-list" aria-label="Posts list">
+          <div class="empty-state">Loading entries...</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="btn-refresh" class="btn btn-ghost btn-sm" title="Reload from GitHub">↻ Refresh</button>
+          <span id="user-badge" class="user-badge"></span>
+        </div>
+      </aside>
+
+      <main id="editor-pane" class="editor-pane">
+        <div id="editor-empty" class="editor-empty">
+          <span class="eyebrow">Ready</span>
+          <h2>Select an entry or create a new one</h2>
+          <p class="muted">Write in Markdown, manage categories, and save drafts or publish directly to GitHub.</p>
+        </div>
+
+        <form id="editor-form" class="editor-form" hidden>
+          <div class="editor-toolbar">
+            <div class="save-state" id="save-state">
+              <span id="file-path-display" class="file-path"></span>
+              <span id="status-badge" class="badge" hidden></span>
+            </div>
+            <div class="editor-buttons">
+              <button type="button" id="btn-delete" class="btn btn-danger" hidden>Delete</button>
+              <button type="submit" id="btn-save" class="btn btn-primary">Save Entry</button>
+            </div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="field full-width">
+              <label for="post-title">Title</label>
+              <input type="text" id="post-title" placeholder="Entry title" required />
+            </div>
+
+            <div class="field">
+              <label for="post-collection">Collection</label>
+              <select id="post-collection">
+                <option value="_etc">Et cetera (_etc)</option>
+                <option value="_code">Code (_code)</option>
+                <option value="_album">Album (_album)</option>
+                <option value="_comics">Comics (_comics)</option>
+                <option value="_farsi">Farsi (_farsi)</option>
+                <option value="_silent_libretto">Theater (_silent_libretto)</option>
+                <option value="_posts">Journal (_posts)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="post-date">Date (YYYY-MM-DD)</label>
+              <input type="date" id="post-date" required />
+            </div>
+
+            <div class="field">
+              <label for="post-slug">Slug</label>
+              <input type="text" id="post-slug" placeholder="my-entry-slug" required />
+            </div>
+
+            <div class="field">
+              <label for="post-lang">Language</label>
+              <select id="post-lang">
+                <option value="en">English (en)</option>
+                <option value="fa">Persian (fa)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="post-cover">Cover Image URL (optional)</label>
+              <input type="url" id="post-cover" placeholder="https://..." />
+            </div>
+
+            <div class="field">
+              <label for="post-artist">Artist / Subtitle (optional)</label>
+              <input type="text" id="post-artist" placeholder="Artist or credit" />
+            </div>
+
+            <div class="field checkbox-field">
+              <label>
+                <input type="checkbox" id="post-draft" />
+                <span>Save as Draft (<code>published: false</code>)</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="editor-error" class="error-msg" role="alert" hidden></div>
+
+          <div class="markdown-workspace">
+            <div class="md-pane source-pane">
+              <div class="md-pane-header">
+                <span class="eyebrow">Markdown Source</span>
+                <div class="md-tools">
+                  <button type="button" class="tool-btn" data-md="h2" title="Heading">H2</button>
+                  <button type="button" class="tool-btn" data-md="bold" title="Bold">B</button>
+                  <button type="button" class="tool-btn" data-md="italic" title="Italic"><em>I</em></button>
+                  <button type="button" class="tool-btn" data-md="quote" title="Quote">❝</button>
+                  <button type="button" class="tool-btn" data-md="code" title="Code">&lt;/&gt;</button>
+                  <button type="button" class="tool-btn" data-md="link" title="Link">🔗</button>
+                  <button type="button" class="tool-btn" data-md="ul" title="List">•</button>
+                </div>
+              </div>
+              <textarea id="post-body" class="md-textarea" placeholder="Write your Markdown here..." spellcheck="true"></textarea>
+            </div>
+
+            <div class="md-pane preview-pane">
+              <div class="md-pane-header">
+                <span class="eyebrow">Live Preview</span>
+              </div>
+              <article id="md-preview" class="prose preview-content">
+                <p class="muted">Preview will appear here...</p>
+              </article>
+            </div>
+          </div>
+        </form>
+      </main>
+    </section>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
