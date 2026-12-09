@@ -2,32 +2,18 @@
 layout: default
 ---
 
-{% include reading-progress.html %}
-{% assign content_language = page.lang | default: site.lang | default: "en" %}
-{% if page.document_dir %}
-  {% assign content_direction = page.document_dir %}
-{% elsif content_language == "fa" or content_language == "ar" or content_language == "he" %}
-  {% assign content_direction = "rtl" %}
-{% else %}
-  {% assign content_direction = "ltr" %}
-{% endif %}
-<article class="post-content">
-  {% include meta.html post=page content=content %}
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.date %}
+    <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
+    {% endif %}
+    {% if page.collection %}
+    <span class="post-collection">{{ page.collection | capitalize }}</span>
+    {% endif %}
+  </header>
 
-  {% if page.cover %}
-    <div class="post-cover">
-      <img id="cover" class="post-cover__image" alt="{{ page.title | escape }} cover" src="{{ page.cover }}" />
-    </div>
-  {% endif %}
-
-  <div class="reading-region prose" lang="{{ content_language }}" dir="{{ content_direction }}">
+  <div class="post-content">
     {{ content }}
   </div>
-
-  {% if page.comments != false and site.comments.isso or site.comments.disqus %}
-    <hr>
-    {% if site.comments.isso_domain %}<div id="isso-thread"></div>{% endif %}
-    {% if site.comments.disqus_shortname %}<div id="disqus_thread"></div>{% endif %}
-    <noscript>Please enable JavaScript to view comments.</noscript>
-  {% endif %}
 </article>
