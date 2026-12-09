@@ -21,7 +21,11 @@
   <body class="layout-{{ page.layout | default: 'default' }}{% if page.url == '/' %} is-home{% endif %}">
     <a class="skip-link" href="#content">Skip to content</a>
 
-    {% assign pages = site.navigation | default: site.pages | where_exp: "item", "item.title and item.sitemap != false" | sort: "order" %}
+    {% if site.navigation %}
+      {% assign pages = site.navigation %}
+    {% else %}
+      {% assign pages = site.pages | sort: "order" %}
+    {% endif %}
 
     <div class="site-sheet">
       <header class="site-header">
