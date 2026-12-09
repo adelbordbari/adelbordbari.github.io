@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-{% assign page_language = page.document_lang | default: site.lang | default: "en" %}
-{% if page.document_dir %}
-  {% assign page_direction = page.document_dir %}
+{% assign page_language = page.lang | default: site.lang | default: "en" %}
+{% if page.dir %}
+  {% assign page_direction = page.dir %}
 {% elsif page_language == "fa" or page_language == "ar" or page_language == "he" %}
   {% assign page_direction = "rtl" %}
 {% else %}
@@ -9,52 +9,19 @@
 {% endif %}
 <html lang="{{ page_language }}" dir="{{ page_direction }}">
   <head>
-    <meta charset="{{ site.encoding }}">
+    <meta charset="{{ site.encoding | default: "utf-8" }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="{{ page.author | default: site.author | escape }}">
     <meta name="generator" content="Jekyll v{{ jekyll.version }}">
     {% include seo.html %}
-    <script>
-        !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="an ln init xn Cn Br kn In capture Fn nn calculateEventProperties On register register_once register_for_session unregister unregister_for_session Ln getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Dn identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty An Rn createPersonProfile setInternalOrTestUser $n yn jn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Tn debug Ur Rt getPageViewId captureTraceFeedback captureTraceMetric pn".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        posthog.init('phc_p9M5siQuWAr5KPPPC25vQB7KGkJ3utcfggtbmdWGzzJy', {
-            api_host: 'https://eu.i.posthog.com',
-            defaults: '2026-05-30',
-            person_profiles: 'identified_only',
-            autocapture: false,
-            disable_session_recording: true,
-        })
-    </script>
     <link rel="icon" href="{{ "/favicon.ico" | relative_url }}" sizes="any">
-    {% if site.show_frame %}
-    <link rel="stylesheet" href="{{ "/assets/css/frame.css" | relative_url }}">
-    {% else %}
     <link rel="stylesheet" href="{{ "/assets/css/index.css" | relative_url }}">
-    {% endif %}
-    {% if site.plugins contains "jekyll-feed" %}<link rel="alternate" href="{{ site.feed.path | default: "/feed.xml" | relative_url }}" type="application/atom+xml" title="{{ site.title }}">{% endif %}
-    {% if page.mathjax or site.mathjax %}
-    <link rel="stylesheet" href="{{ "/assets/katex/katex.min.css" | relative_url }}">
-    <script defer src="{{ "/assets/katex/katex.min.js" | relative_url }}"></>
-    <script defer src="{{ "/assets/katex/contrib/auto-render.min.js" | relative_url }}" onload="renderMathInElement(document.body)"></script>
-    {% endif %}
-    {% if site.comments.disqus_shortname and page.layout == "post" %}<script src="//{{ site.comments.disqus_shortname }}.disqus.com/embed.js" async></script>{% endif %}
-    {% if site.comments.isso_domain and page.layout == "post" %}<script data-isso="http://{{ site.comments.isso_domain }}" src="//{{ site.comments.isso_domain }}/js/embed.min.js"></script>{% endif %}
-    <script defer src="{{ '/assets/js/reader-context.js' | relative_url }}"></script>
-    <script type="module">
-      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
-      import { initMermaidDiagrams } from "{{ '/assets/js/mermaid-diagrams.mjs' | relative_url }}";
-
-      initMermaidDiagrams(document, mermaid);
-    </script>
+    <link rel="alternate" href="{{ "/feed.xml" | relative_url }}" type="application/atom+xml" title="{{ site.title }}">
   </head>
   <body class="layout-{{ page.layout | default: 'default' }}{% if page.url == '/' %} is-home{% endif %}">
     <a class="skip-link" href="#content">Skip to content</a>
-    {% if site.show_sidebar or site.sidebar %}{% include sidebar.html %}{% endif %}
 
-    {% if site.navigation %}
-      {% assign pages = site.navigation %}
-    {% else %}
-      {% assign pages = site.pages | where_exp: "item", "item.title and item.sitemap != false" | sort: "order" %}
-    {% endif %}
+    {% assign pages = site.navigation | default: site.pages | where_exp: "item", "item.title and item.sitemap != false" | sort: "order" %}
 
     <div class="site-sheet">
       <header class="site-header">
