@@ -13,6 +13,7 @@
 {% if page.layout == "post" or page.layout == "comic" %}
   {% assign seo_type = "article" %}
 {% endif %}
+{% assign seo_language = page.lang | default: site.lang | default: "en" %}
 
 <title>{{ document_title | strip | escape }}</title>
 <meta name="description" content="{{ seo_description | escape }}">
@@ -38,7 +39,7 @@
   "headline": {{ seo_title | jsonify }},
   "description": {{ seo_description | jsonify }},
   "url": {{ page.url | absolute_url | jsonify }},
-  "inLanguage": {{ page_language | jsonify }},
+  "inLanguage": {{ seo_language | jsonify }},
   {% if seo_type == "article" and page.date %}"datePublished": {{ page.date | date_to_xmlschema | jsonify }},{% endif %}
   {% if seo_image %}"image": {{ seo_image | absolute_url | jsonify }},{% endif %}
   "author": {
