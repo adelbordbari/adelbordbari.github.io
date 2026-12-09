@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign content_language = page.lang | default: site.lang | default: "en" %}
+{% if page.document_dir %}
+  {% assign content_direction = page.document_dir %}
+{% elsif content_language == "fa" or content_language == "ar" or content_language == "he" %}
+  {% assign content_direction = "rtl" %}
+{% else %}
+  {% assign content_direction = "ltr" %}
+{% endif %}
+<main id="content" class="site-main home-page">
+  {% if site.data.profile %}
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero__content">
+      <h1 id="hero-heading" class="hero__name">{{ site.data.profile.name }}</h1>
+      <p class="hero__role">{{ site.data.profile.role }}</p>
+      <p class="hero__location">{{ site.data.profile.location }}</p>
+      <div class="hero__bio">{{ site.data.profile.bio | markdownify }}</div>
+      <div class="hero__actions">
+        {% if site.data.profile.email %}
+        <a href="mailto:{{ site.data.profile.email }}" class="btn btn--primary">Email</a>
+        {% endif %}
+        {% if site.data.profile.github %}
+        <a href="{{ site.data.profile.github }}" class="btn btn--secondary">GitHub</a>
+        {% endif %}
+        {% if site.data.profile.linkedin %}
+        <a href="{{ site.data.profile.linkedin }}" class="btn btn--secondary">LinkedIn</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  
+  <section class="home-sections" aria-label="Site sections">
+    <nav class="section-links" aria-label="Main sections">
+      {% if site.navigation %}
+        {% for item in site.navigation %}
+          {% if item.file != "index.html" %}
+            {% assign node = site.pages | where: "name", item.file | first %}
+            {% assign url = item.url | default: node.url %}
+            {% assign title = item.title | default: node.title %}
+            <a href="{{ url | relative_url }}" class="section-link">
+              <span class="section-link__title">{{ title }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </nav>
+  </section>
+</main>

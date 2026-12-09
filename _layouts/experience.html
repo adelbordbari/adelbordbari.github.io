@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% assign content_language = page.lang | default: site.lang | default: "en" %}
+{% if page.document_dir %}
+  {% assign content_direction = page.document_dir %}
+{% elsif content_language == "fa" or content_language == "ar" or content_language == "he" %}
+  {% assign content_direction = "rtl" %}
+{% else %}
+  {% assign content_direction = "ltr" %}
+{% endif %}
+<article class="page-content" lang="{{ content_language }}" dir="{{ content_direction }}">
+  <header class="page-header">
+    <span class="utility-label">Filed section / {{ page.title }}</span>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  {% if site.data.experience %}
+  <section class="experience-section" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+    <ul class="experience-list">
+      {% for job in site.data.experience %}
+      <li class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3 class="experience-role">{{ job.role }}</h3>
+            <p class="experience-company">{{ job.company }}</p>
+          </div>
+          <div class="experience-meta">
+            <time class="experience-period" datetime="{{ job.period }}">{{ job.period }}</time>
+            <span class="experience-location">{{ job.location }}</span>
+          </div>
+        </div>
+        {% if job.stack %}
+        <div class="experience-stack">
+          {% for tech in job.stack %}
+          <span class="tech-tag">{{ tech }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if job.highlights %}
+        <ul class="experience-highlights">
+          {% for highlight in job.highlights %}
+          <li>{{ highlight }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>

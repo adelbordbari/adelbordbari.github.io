@@ -1,9 +1,0 @@
----
-layout: page
-title: Albums
-permalink: /album/
-current_page: 1
-per_page: 10
----
-
-{% include album-index.html %}

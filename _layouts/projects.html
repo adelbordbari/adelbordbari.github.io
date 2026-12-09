@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{% assign content_language = page.lang | default: site.lang | default: "en" %}
+{% if page.document_dir %}
+  {% assign content_direction = page.document_dir %}
+{% elsif content_language == "fa" or content_language == "ar" or content_language == "he" %}
+  {% assign content_direction = "rtl" %}
+{% else %}
+  {% assign content_direction = "ltr" %}
+{% endif %}
+<article class="page-content" lang="{{ content_language }}" dir="{{ content_direction }}">
+  <header class="page-header">
+    <span class="utility-label">Filed section / {{ page.title }}</span>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  {% if site.data.projects %}
+  <section class="projects-section" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Selected work</h2>
+    <ul class="projects-list">
+      {% for project in site.data.projects %}
+      <li class="project-item">
+        <div class="project-header">
+          <h3 class="project-name">{{ project.name }}</h3>
+          <span class="project-status">{{ project.status }}</span>
+        </div>
+        <p class="project-description">{{ project.description }}</p>
+        {% if project.stack %}
+        <div class="project-stack">
+          {% for tech in project.stack %}
+          <span class="tech-tag">{{ tech }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if project.links %}
+        <div class="project-links">
+          {% for link in project.links %}
+          <a href="{{ link.url }}" class="project-link">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>

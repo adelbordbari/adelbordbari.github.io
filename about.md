@@ -1,7 +1,7 @@
 ---
 title: "About"
 permalink: "/about/"
-layout: "page"
+layout: "about"
 ---
 
 <p class="about-lede">My name is Adel(<span class="about-lede__fa" lang="fa" dir="rtl">عادل</span>), I'm from Iran. I keep this place as a personal notebook for software, records, stories, reviews, and occasional rants.</p>

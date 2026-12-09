@@ -1,0 +1,19 @@
+- company: "Current Company"
+  role: "Senior Backend Engineer"
+  period: "2022 — Present"
+  location: "Tehran, Iran"
+  stack: [Go, PostgreSQL, Kafka, Kubernetes, gRPC, Docker]
+  highlights:
+    - "Led migration from monolith to microservices, reducing p99 latency by 40%"
+    - "Designed event-driven architecture for real-time data processing"
+    - "Mentored 4 engineers, established code review and testing standards"
+
+- company: "Previous Company"
+  role: "Backend Developer"
+  period: "2019 — 2022"
+  location: "Tehran, Iran"
+  stack: [Python, Django, Redis, PostgreSQL, Docker, Celery]
+  highlights:
+    - "Built internal developer platform serving 50+ engineers"
+    - "Implemented CI/CD pipelines reducing deploy time from 45min to 5min"
+    - "Optimized database queries, cutting API response time by 60%"

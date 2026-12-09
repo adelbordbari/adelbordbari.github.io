@@ -1,6 +1,6 @@
-title: "Adel B."
+title: "Adel Bordbari"
 author: "adel"
-description: "A personal notebook for software, records, stories, reviews, and occasional rants."
+description: "Backend engineer building reliable, scalable systems. Writing on distributed systems, infrastructure, and experiments."
 url: "https://adelbordbari.github.io"
 baseurl: ""
 permalink: /:title/
@@ -8,54 +8,34 @@ lang: "en"
 excerpt_separator: "\n\n\n"
 date_format: "%B %d, %Y"
 
-# Layout
-
-show_excerpts: false       # show article excerpts on the home page
-show_frame: false          # adds a gray frame to the site
-show_sidebar: false        # show a sidebar instead of the usual header
-minimal: false             # use a dark header
-
-# Menu
-
-navigation:                # accepts {file, title, url, icon, sidebaricon}
-  - {file: "index.html", icon: home}
-  - {file: "code.md", icon: code}
-  - {file: "album.md", icon: music}
-  - {file: "stories.md", icon: book-open, group: stories}
-  - {file: "farsi.md", icon: language}
-  - {file: "etc.md", icon: asterisk}
+# Menu - NEW NAVIGATION
+navigation:
+  - {file: "index.html", title: "Home"}
+  - {file: "experience.md", title: "Experience"}
   - {file: "projects.md", title: "Projects"}
+  - {file: "writing.md", title: "Writing"}
+  - {file: "about.md", title: "About"}
 
-external:                  # shows a footer with social links - for available icons see fontawesome.com/icons
-  - {title: About, icon: address-card, file: "about.md"}
-  - {title: Mail, icon: envelope, url: "mailto:bordbariadel@gmail.com"}
-  - {title: Github, icon: github, url: "https://github.com/adelbordbari"}
-
-
-comments:
-#  disqus_shortname: ""    # see https://disqus.com/
-#  isso_domain: ""         # see https://posativ.org/isso/
+external:
+  - {title: "GitHub", icon: "github", url: "https://github.com/adelbordbari"}
+  - {title: "LinkedIn", icon: "linkedin", url: "https://linkedin.com/in/adelbordbari"}
+  - {title: "Email", icon: "envelope", url: "mailto:bordbariadel@gmail.com"}
 
 plugins:
- - jekyll-feed
+  - jekyll-feed
+  - jekyll-seo-tag
 
 exclude:
   - maproute
+  - node_modules
+  - package*.json
+  - .github
 
-### CUSTOM
+### CUSTOM - SIMPLIFIED COLLECTIONS
 collections:
-  code:
+  writing:
     output: true
-  album:
-    output: true
-  silent_libretto:
-    output: true
-    permalink: /theater/:path/
-  comics:
-    output: true
+    permalink: /writing/:path/
   farsi:
     output: true
-  etc:
-    output: true
-  
-permalink: /:collection/:path/
+    permalink: /writing/:path/

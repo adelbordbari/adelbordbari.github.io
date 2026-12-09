@@ -1,0 +1,39 @@
+- name: "Atlas Run"
+  description: "Geography routing game with interactive map. Trace routes between cities worldwide."
+  stack: [React, TypeScript, Mapbox GL, Cloudflare Workers]
+  status: "Live"
+  links:
+    - {label: "Play", url: "/projects/atlas-run/"}
+    - {label: "Source", url: "https://github.com/adelbordbari/atlas-run"}
+
+- name: "Wordlegram Bot"
+  description: "Daily five-letter word game inside Telegram with persistent stats and leaderboards."
+  stack: [Go, PostgreSQL, Telegram Bot API, Docker]
+  status: "Live"
+  links:
+    - {label: "Read", url: "/projects/wordlegram/"}
+    - {label: "Open", url: "https://t.me/wordlegrambot"}
+
+- name: "Paint the Code"
+  description: "Turns Python source into abstract compositions using syntax to drive layout, color, and shape."
+  stack: [Python, AST, Cairo, Generative Art]
+  status: "Experiment"
+  links:
+    - {label: "Read", url: "/code/2025-12-03-paint-the-code/"}
+    - {label: "Source", url: "https://github.com/adelbordbari/pyviz"}
+
+- name: "Framez"
+  description: "Compresses sampled movie frames into chronological strips: a visual fingerprint of a film."
+  stack: [Python, OpenCV, FFmpeg, Image Processing]
+  status: "Archived Experiment"
+  links:
+    - {label: "Read", url: "/projects/framez/"}
+    - {label: "Source", url: "https://github.com/adelbordbari/framez"}
+
+- name: "Genjenius"
+  description: "A Persian social reading prototype with passage-level notes, profiles, follows, and personal feeds."
+  stack: [Go, PostgreSQL, React, GraphQL]
+  status: "Archived Prototype"
+  links:
+    - {label: "Read", url: "/projects/genjenius/"}
+    - {label: "Source", url: "https://github.com/adelbordbari/genjenius"}

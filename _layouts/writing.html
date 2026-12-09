@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% assign content_language = page.lang | default: site.lang | default: "en" %}
+{% if page.document_dir %}
+  {% assign content_direction = page.document_dir %}
+{% elsif content_language == "fa" or content_language == "ar" or content_language == "he" %}
+  {% assign content_direction = "rtl" %}
+{% else %}
+  {% assign content_direction = "ltr" %}
+{% endif %}
+<article class="page-content" lang="{{ content_language }}" dir="{{ content_direction }}">
+  <header class="page-header">
+    <span class="utility-label">Filed section / {{ page.title }}</span>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  {% include simple-collection-index.html collection_name=page.collection_name %}
+</article>

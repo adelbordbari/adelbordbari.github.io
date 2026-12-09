@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign content_language = page.lang | default: site.lang | default: "en" %}
+{% if page.document_dir %}
+  {% assign content_direction = page.document_dir %}
+{% elsif content_language == "fa" or content_language == "ar" or content_language == "he" %}
+  {% assign content_direction = "rtl" %}
+{% else %}
+  {% assign content_direction = "ltr" %}
+{% endif %}
+<article class="page-content" lang="{{ content_language }}" dir="{{ content_direction }}">
+  <header class="page-header">
+    <span class="utility-label">Filed section / {{ page.title }}</span>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  {% if site.data.profile %}
+  <section class="about-profile" aria-labelledby="connect-heading">
+    <h2 id="connect-heading">Connect</h2>
+    <ul class="contact-ledger">
+      {% if site.data.profile.email %}
+      <li>
+        <span class="contact-ledger__label">Email</span>
+        <span class="contact-ledger__links">
+          <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
+        </span>
+      </li>
+      {% endif %}
+      {% if site.data.profile.github %}
+      <li>
+        <span class="contact-ledger__label">GitHub</span>
+        <span class="contact-ledger__links">
+          <a href="{{ site.data.profile.github }}">{{ site.data.profile.github }}</a>
+        </span>
+      </li>
+      {% endif %}
+      {% if site.data.profile.linkedin %}
+      <li>
+        <span class="contact-ledger__label">LinkedIn</span>
+        <span class="contact-ledger__links">
+          <a href="{{ site.data.profile.linkedin }}">{{ site.data.profile.linkedin }}</a>
+        </span>
+      </li>
+      {% endif %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
