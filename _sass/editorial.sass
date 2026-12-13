@@ -8,7 +8,6 @@ html
 body,
 body.is-home
   background-color: $paper
-  background-image: none
   color: $ink
 
 *::selection
@@ -296,11 +295,13 @@ input, textarea, select
   min-height: 32rem
   border: 2px solid $ink
   border-radius: 0
-  background: $accent-yellow
+  background-color: $paper
+  background-image: radial-gradient(ellipse 80% 70% at 15% 10%, rgba($wash-rose, .5) 0%, transparent 55%), radial-gradient(ellipse 70% 60% at 85% 85%, rgba($wash-slate, .45) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 60% 30%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(180deg, $accent-yellow 0%, $paper 100%)
   color: $ink
 
 .is-home .site-cover
-  background: $accent-yellow
+  background-color: $paper
+  background-image: radial-gradient(ellipse 80% 70% at 15% 10%, rgba($wash-rose, .5) 0%, transparent 55%), radial-gradient(ellipse 70% 60% at 85% 85%, rgba($wash-slate, .45) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 60% 30%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(180deg, $accent-yellow 0%, $paper 100%)
 
 .site-cover::before
   inset: 0

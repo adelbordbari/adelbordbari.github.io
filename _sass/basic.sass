@@ -15,21 +15,31 @@ html
   --accent-cyan: #{$accent-cyan}
   --accent-magenta: #{$accent-magenta}
   --accent-purple: #{$accent-purple}
+  --wash-rose: #{$wash-rose}
+  --wash-apricot: #{$wash-apricot}
+  --wash-sage: #{$wash-sage}
+  --wash-slate: #{$wash-slate}
   --gallery-paper: #{$gallery-paper}
   --gallery-ink: #{$gallery-ink}
 
 *
   box-sizing: border-box
 
+// Mesh wash: layered soft radial fields + inline SVG grain (code only, no assets).
+// Layers live directly on body — no pseudo-layers, no fixed attachment.
+// Stronger on the homepage; reading surfaces (.site-sheet) stay flat.
+@mixin mesh-wash($strength, $grain)
+  background-color: $paper
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='#{$grain}'/%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 12% 8%, rgba($wash-rose, $strength * .4) 0%, transparent 55%), radial-gradient(ellipse 80% 70% at 88% 18%, rgba($wash-slate, $strength * .32) 0%, transparent 55%), radial-gradient(ellipse 70% 55% at 78% 88%, rgba($wash-apricot, $strength * .36) 0%, transparent 55%), radial-gradient(ellipse 85% 60% at 18% 92%, rgba($wash-sage, $strength * .3) 0%, transparent 55%), radial-gradient(ellipse 60% 45% at 50% 45%, rgba($paper, .35) 0%, transparent 70%), linear-gradient(180deg, $sheet 0%, $paper 100%)
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat
+  background-position: 0 0, center top, center top, center top, center top, center, center
+  background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%
+
 body
   position: relative
   isolation: isolate
   overflow-x: hidden
-  background-color: $paper
-  // cyber-surreal-gallery-field: quiet black surround, soft signal washes, fine scan noise.
-  background-image: repeating-linear-gradient(180deg, rgba($ink, .032) 0 1px, transparent 1px 8px), linear-gradient(180deg, $sheet 0, $paper 56%, #000 100%)
-  background-position: center top, center
-  background-size: 100% 100%, 100% 100%
+  @include mesh-wash(.55, .18)
   color: $gallery-ink
   font-family: $font-family
   font-size: $font-size
@@ -39,8 +49,7 @@ body
   text-rendering: optimizeLegibility
 
 body.is-home
-  background-image: repeating-linear-gradient(180deg, rgba($ink, .04) 0 1px, transparent 1px 7px), linear-gradient(180deg, $sheet 0, $paper 58%, #000 100%)
-  background-size: 100% 100%, 100% 100%
+  @include mesh-wash(.8, .25)
 
 *::selection
   background: rgba($accent-orange, .72)
