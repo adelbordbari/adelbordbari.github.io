@@ -120,17 +120,21 @@ test -f assets/js/persian-content.js
 test -f assets/js/feed-layout.js
 test -f assets/fonts/DepartureMono-Regular.woff2
 grep -q 'font-family: "Departure Mono"' _sass/font.sass
-grep -q '\$paper: #f8ead8' _sass/index.sass
-grep -q '\$sheet: #f3ddc2' _sass/index.sass
-grep -q '\$raised: #f3a5b3' _sass/index.sass
-grep -q '\$ink: #191919' _sass/index.sass
-grep -q '\$muted: #635b52' _sass/index.sass
-grep -q '\$rule: #d7bea0' _sass/index.sass
-grep -q '\$rule-strong: #191919' _sass/index.sass
-grep -q '\$accent-red: #f43b32' _sass/index.sass
-grep -q '\$accent-yellow: #f7cb2d' _sass/index.sass
-grep -q '\$accent-blue: #2694b6' _sass/index.sass
-grep -q '\$accent-magenta: #f3a5b3' _sass/index.sass
+grep -q '\$paper: #f7f0e1' _sass/index.sass
+grep -q '\$sheet: #efe3cd' _sass/index.sass
+grep -q '\$raised: #e9ddc6' _sass/index.sass
+grep -q '\$ink: #181512' _sass/index.sass
+grep -q '\$muted: #5f5649' _sass/index.sass
+grep -q '\$rule: #d8c9ae' _sass/index.sass
+grep -q '\$rule-strong: #181512' _sass/index.sass
+grep -q '\$accent-red: #c93324' _sass/index.sass
+grep -q '\$accent-yellow: #c9a227' _sass/index.sass
+grep -q '\$accent-blue: #256f8f' _sass/index.sass
+grep -q '\$accent-magenta: #a8445e' _sass/index.sass
+grep -q '\$wash-rose: #d9a0a8' _sass/index.sass
+grep -q '\$wash-apricot: #e6b877' _sass/index.sass
+grep -q '\$wash-sage: #a8b08a' _sass/index.sass
+grep -q '\$wash-slate: #7d9bb3' _sass/index.sass
 grep -q '\$gallery-paper: \$paper' _sass/index.sass
 grep -q '\$gallery-ink: \$ink' _sass/index.sass
 grep -q '\$radius-soft: 0' _sass/index.sass
@@ -172,6 +176,8 @@ if grep -q -E '^body::(before|after)' _sass/basic.sass; then
   echo "Generated page background must not use fixed body pseudo-layers." >&2
   exit 1
 fi
+grep -q 'mesh-wash' _sass/basic.sass
+grep -q 'feTurbulence' _sass/basic.sass
 if grep -q 'mix-blend-mode' _sass/basic.sass _sass/classes.sass; then
   echo "Generated page background must not use blend modes." >&2
   exit 1
