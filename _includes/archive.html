@@ -20,7 +20,9 @@
     </div>
   </section>
 
-  {% assign all_posts = site.posts | concat: site.code | concat: site.album | concat: site.silent_libretto | concat: site.comics | concat: site.farsi | concat: site.etc %}
+  {% assign all_posts = "" | split: "" %}
+  {% assign all_posts = all_posts | concat: site.writing %}
+  {% assign all_posts = all_posts | concat: site.farsi %}
   {% assign sorted_posts = all_posts | sort: 'date' | reverse %}
   <section class="catalog-section" aria-labelledby="latest-title">
     <div class="section-heading">
@@ -35,30 +37,14 @@
       </div>
       {% for post in sorted_posts limit:8 %}
         {% assign collection_name = post.collection | default: 'posts' %}
-        {% if collection_name == 'album' %}
-          {% assign collection_title = 'Album' %}
-          {% assign collection_url = '/album/' %}
-          {% assign collection_icon = 'music' %}
-        {% elsif collection_name == 'code' %}
-          {% assign collection_title = 'Code' %}
-          {% assign collection_url = '/code/' %}
-          {% assign collection_icon = 'code' %}
-        {% elsif collection_name == 'comics' %}
-          {% assign collection_title = 'Comics' %}
-          {% assign collection_url = '/comics/' %}
-          {% assign collection_icon = 'comments' %}
-        {% elsif collection_name == 'silent_libretto' %}
-          {% assign collection_title = 'Theater' %}
-          {% assign collection_url = '/theater/' %}
-          {% assign collection_icon = 'theater-masks' %}
-        {% elsif collection_name == 'farsi' %}
+        {% if collection_name == 'farsi' %}
           {% assign collection_title = 'فارسی' %}
           {% assign collection_url = '/farsi/' %}
           {% assign collection_icon = 'language' %}
-        {% elsif collection_name == 'etc' %}
-          {% assign collection_title = 'Et cetera' %}
-          {% assign collection_url = '/etc/' %}
-          {% assign collection_icon = 'asterisk' %}
+        {% elsif collection_name == 'writing' %}
+          {% assign collection_title = 'Writing' %}
+          {% assign collection_url = '/writing/' %}
+          {% assign collection_icon = 'pen' %}
         {% else %}
           {% assign collection_title = 'Journal' %}
           {% assign collection_url = '/' %}

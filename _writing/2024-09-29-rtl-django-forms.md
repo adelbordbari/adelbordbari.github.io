@@ -27,6 +27,7 @@ def MyView(request):
   return render(request,'myapp/basetemplate.html', context)
 ```
 and in the template, render conditionally:
+{% raw %}
 ```html
 <form method="post" id="infoform">
   <label for="username">Enter a username:</label>
@@ -38,6 +39,7 @@ and in the template, render conditionally:
   <input type="submit">
 </form>
 ```
+{% endraw %}
 However, I decided to do this by modifying the form itself and simplifying my template.
 
 ## Solution
