@@ -135,9 +135,13 @@ grep -q '\$muted: #a39b8d' _sass/index.sass
 grep -q '\$rule: #2e3239' _sass/index.sass
 grep -q '\$rule-strong: #eae6dc' _sass/index.sass
 grep -q '\$accent-red: #9c4439' _sass/index.sass
-grep -q '\$accent-yellow: #7c5f24' _sass/index.sass
-grep -q '\$accent-blue: #456276' _sass/index.sass
-grep -q '\$accent-magenta: #a6717d' _sass/index.sass
+grep -q '\$accent-yellow: #bd7458' _sass/index.sass
+grep -q '\$accent-blue: #8a5a52' _sass/index.sass
+grep -q '\$accent-magenta: #9c5a52' _sass/index.sass
+if grep -q -E '#7c5f24|#456276|#a6717d|#7a8452|#5d5a77|#43584a|#3e5c74|#75593a' _sass/index.sass; then
+  echo "Removed accent hues must not return; palette is one brick-red family." >&2
+  exit 1
+fi
 grep -q '\$gallery-paper: \$paper' _sass/index.sass
 grep -q '\$gallery-ink: \$ink' _sass/index.sass
 grep -q '\$radius-soft: 0' _sass/index.sass
@@ -341,9 +345,13 @@ if command -v bundle >/dev/null 2>&1; then
   grep -qi '#151619' _site/assets/css/index.css
   grep -qi '#eae6dc' _site/assets/css/index.css
   grep -qi '#9c4439' _site/assets/css/index.css
-  grep -qi '#7c5f24' _site/assets/css/index.css
-  grep -qi '#456276' _site/assets/css/index.css
-  grep -qi '#a6717d' _site/assets/css/index.css
+  grep -qi '#bd7458' _site/assets/css/index.css
+  grep -qi '#8a5a52' _site/assets/css/index.css
+  grep -qi '#9c5a52' _site/assets/css/index.css
+  if grep -qi -E '#7c5f24|#456276|#a6717d|#7a8452|#5d5a77|#43584a|#3e5c74|#75593a' _site/assets/css/index.css; then
+    echo "Removed accent hues remain in compiled CSS." >&2
+    exit 1
+  fi
   grep -q 'Departure Mono' _site/assets/css/index.css
 else
   echo "Bundler is unavailable; skipped generated-site checks." >&2
