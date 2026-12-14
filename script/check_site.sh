@@ -127,19 +127,19 @@ test -f assets/js/persian-content.js
 test -f assets/js/feed-layout.js
 test -f assets/fonts/DepartureMono-Regular.woff2
 grep -q 'font-family: "Departure Mono"' _sass/font.sass
-grep -q '\$paper: #151619' _sass/index.sass
-grep -q '\$sheet: #1d1f24' _sass/index.sass
-grep -q '\$raised: #26292f' _sass/index.sass
-grep -q '\$ink: #eae6dc' _sass/index.sass
-grep -q '\$muted: #a39b8d' _sass/index.sass
-grep -q '\$rule: #2e3239' _sass/index.sass
-grep -q '\$rule-strong: #eae6dc' _sass/index.sass
-grep -q '\$accent-red: #9c4439' _sass/index.sass
-grep -q '\$accent-yellow: #bd7458' _sass/index.sass
-grep -q '\$accent-blue: #8a5a52' _sass/index.sass
-grep -q '\$accent-magenta: #9c5a52' _sass/index.sass
-if grep -q -E '#7c5f24|#456276|#a6717d|#7a8452|#5d5a77|#43584a|#3e5c74|#75593a' _sass/index.sass; then
-  echo "Removed accent hues must not return; palette is one brick-red family." >&2
+grep -q '\$paper: #050505' _sass/index.sass
+grep -q '\$sheet: #0d0d0d' _sass/index.sass
+grep -q '\$raised: #1a1a1a' _sass/index.sass
+grep -q '\$ink: #ffffff' _sass/index.sass
+grep -q '\$muted: #a6a6a6' _sass/index.sass
+grep -q '\$rule: #2e2e2e' _sass/index.sass
+grep -q '\$rule-strong: #ffffff' _sass/index.sass
+grep -q '\$accent-red: #c918c9' _sass/index.sass
+grep -q '\$accent-yellow: #ff6bd8' _sass/index.sass
+grep -q '\$accent-blue: #00c4c4' _sass/index.sass
+grep -q '\$accent-magenta: #ff2bd6' _sass/index.sass
+if grep -q -E '#7c5f24|#456276|#a6717d|#7a8452|#5d5a77|#43584a|#3e5c74|#75593a|#151619|#1d1f24|#26292f|#eae6dc|#a39b8d|#2e3239|#9c4439|#b05746|#8a5a52|#bd7458|#6e3f38|#a67163|#9c5a52|#5d3a36' _sass/index.sass; then
+  echo "Removed accent hues must not return; palette is the cyber-dither neon spectrum." >&2
   exit 1
 fi
 grep -q '\$gallery-paper: \$paper' _sass/index.sass
@@ -342,13 +342,14 @@ if command -v bundle >/dev/null 2>&1; then
   fi
 
   EDITORIAL_CSS_PATH=_site/assets/css/index.css node script/test_editorial_identity.js
-  grep -qi '#151619' _site/assets/css/index.css
-  grep -qi '#eae6dc' _site/assets/css/index.css
-  grep -qi '#9c4439' _site/assets/css/index.css
-  grep -qi '#bd7458' _site/assets/css/index.css
-  grep -qi '#8a5a52' _site/assets/css/index.css
-  grep -qi '#9c5a52' _site/assets/css/index.css
-  if grep -qi -E '#7c5f24|#456276|#a6717d|#7a8452|#5d5a77|#43584a|#3e5c74|#75593a' _site/assets/css/index.css; then
+  grep -qi '#050505' _site/assets/css/index.css
+  grep -q -E '#ffffff|#fff[^0-9a-f]' _site/assets/css/index.css
+  grep -qi '#c918c9' _site/assets/css/index.css
+  grep -qi '#ff6bd8' _site/assets/css/index.css
+  grep -qi '#00c4c4' _site/assets/css/index.css
+  grep -qi '#ff2bd6' _site/assets/css/index.css
+  grep -qi '#00e5e0' _site/assets/css/index.css
+  if grep -qi -E '#7c5f24|#456276|#a6717d|#7a8452|#5d5a77|#43584a|#3e5c74|#75593a|#151619|#1d1f24|#26292f|#eae6dc|#a39b8d|#2e3239|#9c4439|#b05746|#8a5a52|#bd7458|#6e3f38|#a67163|#9c5a52|#5d3a36|#6e3a34|#7a4a3a|#4a3f3d|#53413e' _site/assets/css/index.css; then
     echo "Removed accent hues remain in compiled CSS." >&2
     exit 1
   fi

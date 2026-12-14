@@ -12,34 +12,34 @@ const MERMAID_THEME = {
   securityLevel: 'strict',
   theme: 'base',
   themeVariables: {
-    background: '#151619',
-    mainBkg: '#26292f',
-    primaryColor: '#26292f',
-    primaryBorderColor: '#8a8478',
-    primaryTextColor: '#eae6dc',
-    secondaryColor: '#1d1f24',
-    secondaryBorderColor: '#8a8478',
-    secondaryTextColor: '#eae6dc',
-    tertiaryColor: '#2e3239',
-    tertiaryBorderColor: '#8a8478',
-    tertiaryTextColor: '#eae6dc',
-    lineColor: '#a39b8d',
-    textColor: '#eae6dc',
+    background: '#050505',
+    mainBkg: '#1a1a1a',
+    primaryColor: '#1a1a1a',
+    primaryBorderColor: '#8a8a9a',
+    primaryTextColor: '#ffffff',
+    secondaryColor: '#0d0d0d',
+    secondaryBorderColor: '#8a8a9a',
+    secondaryTextColor: '#ffffff',
+    tertiaryColor: '#2e2e2e',
+    tertiaryBorderColor: '#8a8a9a',
+    tertiaryTextColor: '#ffffff',
+    lineColor: '#a6a6a6',
+    textColor: '#ffffff',
     fontFamily: '"PT Sans", Arial, sans-serif',
     fontSize: '18px',
-    noteBkgColor: '#2e3239',
-    noteTextColor: '#eae6dc',
-    noteBorderColor: '#8a8478',
-    actorBkg: '#26292f',
-    actorBorder: '#8a8478',
-    actorTextColor: '#eae6dc',
-    activationBkgColor: '#1d1f24',
-    activationBorderColor: '#8a8478',
-    sequenceNumberColor: '#151619',
-    labelBoxBkgColor: '#26292f',
-    labelBoxBorderColor: '#a39b8d',
-    labelTextColor: '#eae6dc',
-    edgeLabelBackground: '#26292f'
+    noteBkgColor: '#2e2e2e',
+    noteTextColor: '#ffffff',
+    noteBorderColor: '#8a8a9a',
+    actorBkg: '#1a1a1a',
+    actorBorder: '#8a8a9a',
+    actorTextColor: '#ffffff',
+    activationBkgColor: '#0d0d0d',
+    activationBorderColor: '#8a8a9a',
+    sequenceNumberColor: '#050505',
+    labelBoxBkgColor: '#1a1a1a',
+    labelBoxBorderColor: '#a6a6a6',
+    labelTextColor: '#ffffff',
+    edgeLabelBackground: '#1a1a1a'
   },
   sequence: {
     actorFontSize: 18,
@@ -52,24 +52,24 @@ const MERMAID_THEME = {
   },
   themeCSS: `
     rect.actor {
-      fill: #26292f !important;
-      stroke: #8a8478 !important;
+      fill: #1a1a1a !important;
+      stroke: #8a8a9a !important;
       stroke-width: 1.5px !important;
     }
 
     text.actor, .messageText, .loopText, .labelText, .nodeLabel, .edgeLabel, .noteText {
-      color: #eae6dc !important;
-      fill: #eae6dc !important;
+      color: #ffffff !important;
+      fill: #ffffff !important;
     }
 
     .messageLine0, .messageLine1, .flowchart-link, .actor-line {
-      stroke: #a39b8d !important;
+      stroke: #a6a6a6 !important;
       stroke-width: 1.5px !important;
     }
 
     .labelBox, .loopLine {
-      fill: #26292f !important;
-      stroke: #8a8478 !important;
+      fill: #1a1a1a !important;
+      stroke: #8a8a9a !important;
     }
   `
 };
