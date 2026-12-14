@@ -9,11 +9,18 @@ const compiledCssPath = process.env.EDITORIAL_CSS_PATH || join(root, '_site/asse
 
 assert.ok(existsSync(compiledCssPath), 'Build the site before checking its microdesign identity');
 
-const css = readFileSync(compiledCssPath, 'utf8');
+// Normalize attribute-selector quoting: Jekyll's Ruby Sass keeps quotes
+// ([dir="rtl"]) while Dart Sass strips them ([dir=rtl]). Strip quotes so
+// selector lookups below work against either compiler's output.
+const css = readFileSync(compiledCssPath, 'utf8')
+  .replace(/\[([a-zA-Z-]+)="([^"]*)"\]/g, '[$1=$2]')
+  .replace(/\[([a-zA-Z-]+)='([^']*)'\]/g, '[$1=$2]');
 
 function ruleFor(selector) {
-  const escapedSelector = selector
-    .trim()
+  // Attribute quotes are normalized away from the CSS above; strip them
+  // from the lookup too so quoted/unquoted selectors both match.
+  const bareSelector = selector.trim().replace(/=\\?"([^"\\]*)\\?"/g, '=$1');
+  const escapedSelector = bareSelector
     .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     .replace(/\s+/g, '\\s+');
   const matches = Array.from(css.matchAll(new RegExp(`${escapedSelector}\\s*\\{([^}]*)\\}`, 'g')));
@@ -83,40 +90,40 @@ const tabletStyles = lastMediaBlockFor('44rem');
 const narrowStyles = lastMediaBlockFor('40rem');
 const phoneStyles = lastMediaBlockFor('30rem');
 
-assert.match(html, /--paper:\s*#f8ead8/i);
-assert.match(html, /--ink:\s*#191919/i);
-assert.match(html, /--accent-red:\s*#f43b32/i);
-assert.match(html, /--accent-yellow:\s*#f7cb2d/i);
-assert.match(html, /--accent-blue:\s*#2694b6/i);
-assert.match(html, /--accent-magenta:\s*#f3a5b3/i);
-assert.match(body, /background-color:\s*#f8ead8/i);
+assert.match(html, /--paper:\s*#151619/i);
+assert.match(html, /--ink:\s*#eae6dc/i);
+assert.match(html, /--accent-red:\s*#9c4439/i);
+assert.match(html, /--accent-yellow:\s*#7c5f24/i);
+assert.match(html, /--accent-blue:\s*#456276/i);
+assert.match(html, /--accent-magenta:\s*#a6717d/i);
+assert.match(body, /background-color:\s*#151619/i);
 assert.doesNotMatch(body, /linear-gradient|repeating-linear-gradient/i);
 assert.match(headings, /font-family:\s*"Departure Mono"/i);
 assert.match(headings, /text-transform:\s*uppercase/i);
 assert.match(sheet, /border-radius:\s*0(?:;|\s)/i);
 assert.match(sheet, /box-shadow:\s*none/i);
-assert.match(sheet, /border:\s*2px solid #191919/i);
+assert.match(sheet, /border:\s*2px solid #eae6dc/i);
 assert.match(sheetTexture, /background-image:\s*linear-gradient/i);
 assert.match(identityLabel, /font-family:\s*"Departure Mono"/i);
 assert.match(identityLabel, /letter-spacing:\s*0?\.12em/i);
-assert.match(navLink, /border:\s*1px solid #191919/i);
+assert.match(navLink, /border:\s*1px solid #eae6dc/i);
 assert.match(navLink, /font-family:\s*"Departure Mono"/i);
 assert.match(navActive, /transform:\s*translate\(-1px, -1px\)/i);
-assert.match(cover, /background:\s*#f7cb2d/i);
-assert.match(cover, /border:\s*2px solid #191919/i);
+assert.match(cover, /background-color:\s*#151619/i);
+assert.match(cover, /border:\s*2px solid #eae6dc/i);
 assert.match(coverDither, /radial-gradient/i);
 assert.match(coverDither, /background-size:\s*6px 6px/i);
 assert.match(coverTitle, /font-family:\s*"Departure Mono"/i);
 assert.match(catalogRow, /border-radius:\s*0(?:;|\s)/i);
-assert.match(catalogRow, /border:\s*1px solid #191919/i);
-assert.match(catalogHead, /background:\s*#2694b6/i);
-assert.match(catalogHead, /color:\s*#191919/i);
-assert.match(utilityModule, /border:\s*2px solid #191919/i);
-assert.match(pageHeader, /border:\s*2px solid #191919/i);
+assert.match(catalogRow, /border:\s*1px solid #eae6dc/i);
+assert.match(catalogHead, /background:\s*#456276/i);
+assert.match(catalogHead, /color:\s*#eae6dc/i);
+assert.match(utilityModule, /border:\s*2px solid #eae6dc/i);
+assert.match(pageHeader, /border:\s*2px solid #eae6dc/i);
 assert.match(articleProse, /width:\s*100%/i);
 assert.match(articleProse, /max-width:\s*74ch/i);
 assert.match(errorToken, /color:\s*#fff(?:fff)?/i);
-assert.match(rtlQuote, /border-right:\s*1px solid #191919/i);
+assert.match(rtlQuote, /border-right:\s*1px solid #eae6dc/i);
 assert.match(rtlReadingRegion, /direction:\s*rtl/i);
 assert.match(rtlReadingRegion, /text-align:\s*right/i);
 assert.match(persianReadingRegion, /font-family:\s*"Vazirmatn"/i);

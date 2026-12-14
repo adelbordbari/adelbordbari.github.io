@@ -69,6 +69,13 @@ grep -q '\.mermaid' _sass/basic.sass
 grep -q 'figcaption' _sass/basic.sass
 grep -q 'grid-template-columns: 1fr' _sass/classes.sass
 grep -q 'View my Last.fm profile' _includes/lastfm.html
+grep -q 'user.getrecenttracks' _includes/lastfm.html
+grep -q 'ws.audioscrobbler.com' _includes/lastfm.html
+grep -q 'lastfm_api_key:' _config.yml
+if grep -q 'recentfm.rknight.me' _includes/lastfm.html; then
+  echo "Dead recentfm service must not be referenced; it rickrolls every username." >&2
+  exit 1
+fi
 grep -q 'View my Letterboxd profile' _includes/letterboxd.html
 grep -q 'persian-content.js' _includes/letterboxd.html
 grep -q 'feed-layout.js' _includes/letterboxd.html
@@ -120,17 +127,17 @@ test -f assets/js/persian-content.js
 test -f assets/js/feed-layout.js
 test -f assets/fonts/DepartureMono-Regular.woff2
 grep -q 'font-family: "Departure Mono"' _sass/font.sass
-grep -q '\$paper: #f8ead8' _sass/index.sass
-grep -q '\$sheet: #f3ddc2' _sass/index.sass
-grep -q '\$raised: #f3a5b3' _sass/index.sass
-grep -q '\$ink: #191919' _sass/index.sass
-grep -q '\$muted: #635b52' _sass/index.sass
-grep -q '\$rule: #d7bea0' _sass/index.sass
-grep -q '\$rule-strong: #191919' _sass/index.sass
-grep -q '\$accent-red: #f43b32' _sass/index.sass
-grep -q '\$accent-yellow: #f7cb2d' _sass/index.sass
-grep -q '\$accent-blue: #2694b6' _sass/index.sass
-grep -q '\$accent-magenta: #f3a5b3' _sass/index.sass
+grep -q '\$paper: #151619' _sass/index.sass
+grep -q '\$sheet: #1d1f24' _sass/index.sass
+grep -q '\$raised: #26292f' _sass/index.sass
+grep -q '\$ink: #eae6dc' _sass/index.sass
+grep -q '\$muted: #a39b8d' _sass/index.sass
+grep -q '\$rule: #2e3239' _sass/index.sass
+grep -q '\$rule-strong: #eae6dc' _sass/index.sass
+grep -q '\$accent-red: #9c4439' _sass/index.sass
+grep -q '\$accent-yellow: #7c5f24' _sass/index.sass
+grep -q '\$accent-blue: #456276' _sass/index.sass
+grep -q '\$accent-magenta: #a6717d' _sass/index.sass
 grep -q '\$gallery-paper: \$paper' _sass/index.sass
 grep -q '\$gallery-ink: \$ink' _sass/index.sass
 grep -q '\$radius-soft: 0' _sass/index.sass
@@ -331,12 +338,12 @@ if command -v bundle >/dev/null 2>&1; then
   fi
 
   EDITORIAL_CSS_PATH=_site/assets/css/index.css node script/test_editorial_identity.js
-  grep -qi '#f8ead8' _site/assets/css/index.css
-  grep -qi '#191919' _site/assets/css/index.css
-  grep -qi '#f43b32' _site/assets/css/index.css
-  grep -qi '#f7cb2d' _site/assets/css/index.css
-  grep -qi '#2694b6' _site/assets/css/index.css
-  grep -qi '#f3a5b3' _site/assets/css/index.css
+  grep -qi '#151619' _site/assets/css/index.css
+  grep -qi '#eae6dc' _site/assets/css/index.css
+  grep -qi '#9c4439' _site/assets/css/index.css
+  grep -qi '#7c5f24' _site/assets/css/index.css
+  grep -qi '#456276' _site/assets/css/index.css
+  grep -qi '#a6717d' _site/assets/css/index.css
   grep -q 'Departure Mono' _site/assets/css/index.css
 else
   echo "Bundler is unavailable; skipped generated-site checks." >&2

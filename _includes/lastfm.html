@@ -1,8 +1,63 @@
 <div class="atomic-widget atomic-widget--lastfm" data-atomic-widget>
-  <a class="widget-fallback" href="https://www.last.fm/user/thenitwit">View my Last.fm profile</a>
-  <script src="https://recentfm.rknight.me/now.js?u=thenitwit&nomoji=true"></script>
+  <a class="widget-fallback" href="https://www.last.fm/user/{{ site.lastfm_username }}">View my Last.fm profile</a>
+  <script>
+    // The old recentfm embed shut down (Last.fm API-key changes) and began
+    // returning a rickroll for every username, so fetch Last.fm's public
+    // user.getrecenttracks directly and render the same .recent-played
+    // markup the enhancement script below expects.
+    (function () {
+      var widget = document.currentScript.parentElement;
+      var user = {{ site.lastfm_username | jsonify }};
+      var apiKey = {{ site.lastfm_api_key | jsonify }};
+      if (!widget || !user || !apiKey) return;
+
+      var params = new URLSearchParams({
+        method: 'user.getrecenttracks',
+        user: user,
+        api_key: apiKey,
+        format: 'json',
+        limit: '1'
+      });
+      fetch('https://ws.audioscrobbler.com/2.0/?' + params.toString())
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var tracks = data && data.recenttracks && data.recenttracks.track;
+          var track = Array.isArray(tracks) ? tracks[0] : tracks;
+          if (!track || !track.name) return;
+
+          var artist = track.artist && (track.artist['#text'] || track.artist.name);
+          if (!artist) return;
+
+          var played = document.createElement('div');
+          played.className = 'recent-played';
+
+          var para = document.createElement('p');
+          para.className = 'recent-played-track';
+
+          var link = document.createElement('a');
+          link.href = track.url || 'https://www.last.fm/user/' + encodeURIComponent(user);
+          link.rel = 'noopener';
+          link.textContent = track.name + ' by ' + artist;
+          para.appendChild(link);
+
+          if (track['@attr'] && track['@attr'].nowplaying === 'true') {
+            var badge = document.createElement('span');
+            badge.className = 'recent-played-now';
+            badge.textContent = 'now playing';
+            para.appendChild(document.createTextNode(' '));
+            para.appendChild(badge);
+          }
+
+          played.appendChild(para);
+          widget.appendChild(played);
+        })
+        .catch(function () {
+          // Keep the profile-link fallback visible on any failure.
+        });
+    })();
+  </script>
 </div>
-<noscript><a class="widget-fallback" href="https://www.last.fm/user/thenitwit">View my Last.fm profile</a></noscript>
+<noscript><a class="widget-fallback" href="https://www.last.fm/user/{{ site.lastfm_username }}">View my Last.fm profile</a></noscript>
 
 <script>
   (function() {

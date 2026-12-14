@@ -80,7 +80,11 @@ blockquote
   padding: 1rem 1.1rem
   border: 1px solid $ink
   border-left: .45rem solid $accent-red
-  background: $raised
+  background-color: $raised
+  background-image: radial-gradient(ellipse 70% 80% at 20% 30%, rgba($wash-rose, .28) 0%, transparent 55%), linear-gradient(135deg, rgba($wash-apricot, .2) 0%, transparent 60%)
+  background-repeat: repeat, no-repeat
+  background-position: 0 0, center
+  background-size: 100% 100%, 100% 100%
   color: $ink
   font-family: $font-family-serif
   font-size: 1.05rem
@@ -95,8 +99,8 @@ blockquote
 pre
   border: 2px solid $ink
   border-radius: 0
-  background: $ink
-  color: $paper
+  background: #0b0c0e
+  color: $ink
 
 table
   border: 2px solid $ink
@@ -189,7 +193,11 @@ input, textarea, select
 .site-sheet
   border: 2px solid $ink
   border-radius: 0
-  background: $paper
+  background-color: $paper
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 12% 8%, rgba($wash-rose, .3) 0%, transparent 55%), radial-gradient(ellipse 80% 70% at 88% 18%, rgba($wash-slate, .26) 0%, transparent 55%), radial-gradient(ellipse 70% 55% at 78% 88%, rgba($wash-apricot, .28) 0%, transparent 55%), radial-gradient(ellipse 85% 60% at 18% 92%, rgba($wash-sage, .24) 0%, transparent 55%), linear-gradient(180deg, $sheet 0%, $paper 100%)
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat
+  background-position: 0 0, center top, center top, center top, center top, center
+  background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%
   color: $ink
   box-shadow: none
 
@@ -285,6 +293,7 @@ input, textarea, select
   padding: .22rem .35rem
   border: 1px solid $ink
   background: $accent-yellow
+  color: $ink
 
 // Homepage cover
 .site-cover
@@ -296,12 +305,18 @@ input, textarea, select
   border: 2px solid $ink
   border-radius: 0
   background-color: $paper
-  background-image: radial-gradient(ellipse 80% 70% at 15% 10%, rgba($wash-rose, .32) 0%, transparent 55%), radial-gradient(ellipse 70% 60% at 85% 85%, rgba($wash-slate, .3) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 60% 30%, rgba($wash-apricot, .26) 0%, transparent 55%), linear-gradient(180deg, $sheet 0%, $paper 100%)
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"), radial-gradient(ellipse 80% 70% at 15% 10%, rgba($wash-rose, .55) 0%, transparent 55%), radial-gradient(ellipse 70% 60% at 85% 85%, rgba($wash-slate, .5) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 60% 30%, rgba($wash-apricot, .42) 0%, transparent 55%), radial-gradient(ellipse 65% 55% at 30% 80%, rgba($wash-sage, .38) 0%, transparent 55%), linear-gradient(180deg, $sheet 0%, $paper 100%)
+  background-repeat: repeat, repeat, repeat, repeat, repeat, no-repeat
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, center
+  background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%
   color: $ink
 
 .is-home .site-cover
   background-color: $paper
-  background-image: radial-gradient(ellipse 80% 70% at 15% 10%, rgba($wash-rose, .32) 0%, transparent 55%), radial-gradient(ellipse 70% 60% at 85% 85%, rgba($wash-slate, .3) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 60% 30%, rgba($wash-apricot, .26) 0%, transparent 55%), linear-gradient(180deg, $sheet 0%, $paper 100%)
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"), radial-gradient(ellipse 80% 70% at 15% 10%, rgba($wash-rose, .55) 0%, transparent 55%), radial-gradient(ellipse 70% 60% at 85% 85%, rgba($wash-slate, .5) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 60% 30%, rgba($wash-apricot, .42) 0%, transparent 55%), radial-gradient(ellipse 65% 55% at 30% 80%, rgba($wash-sage, .38) 0%, transparent 55%), linear-gradient(180deg, $sheet 0%, $paper 100%)
+  background-repeat: repeat, repeat, repeat, repeat, repeat, no-repeat
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, center
+  background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%
 
 .site-cover::before
   inset: 0
@@ -437,7 +452,9 @@ input, textarea, select
 
 .catalog-row:not(.catalog-row--head):hover
   border-color: $ink
-  background: $accent-yellow
+  background-color: $accent-yellow
+  background-image: radial-gradient(ellipse 80% 70% at 15% 20%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(90deg, rgba($wash-slate, .2) 0%, transparent 60%)
+  color: $ink
   transform: translateX(2px)
 
 .catalog-row > *
@@ -503,7 +520,8 @@ input, textarea, select
   transition: background-color .08s steps(2, end), transform .08s steps(2, end)
 
 .story-card:hover
-  background: $accent-yellow
+  background-color: $accent-yellow
+  background-image: radial-gradient(ellipse 80% 70% at 20% 20%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(135deg, rgba($wash-slate, .2) 0%, transparent 60%)
   color: $ink
   transform: translate(-2px, -2px)
 
@@ -545,10 +563,18 @@ input, textarea, select
   font-family: $font-family-mono
 
 .story-card:first-child
-  background: $raised
+  background-color: $raised
+  background-image: radial-gradient(ellipse 70% 80% at 20% 30%, rgba($wash-rose, .3) 0%, transparent 55%), linear-gradient(135deg, rgba($wash-apricot, .22) 0%, transparent 60%)
+  background-repeat: repeat, no-repeat
+  background-position: 0 0, center
+  background-size: 100% 100%, 100% 100%
 
 .story-card:last-child
-  background: $accent-blue
+  background-color: $accent-blue
+  background-image: radial-gradient(ellipse 70% 80% at 80% 20%, rgba($wash-slate, .35) 0%, transparent 55%), linear-gradient(225deg, rgba($wash-sage, .2) 0%, transparent 60%)
+  background-repeat: repeat, no-repeat
+  background-position: 0 0, center
+  background-size: 100% 100%, 100% 100%
 
 // Project showcase rows
 .project-catalog .catalog-row
@@ -597,7 +623,8 @@ input, textarea, select
   content: " ->"
 
 .project-catalog .catalog-row:not(.catalog-row--head) .project-type
-  background: $accent-yellow
+  background: $accent-blue
+  color: $ink
 
 .project-catalog .catalog-row:not(.catalog-row--head) .project-actions
   background: $raised
@@ -710,7 +737,11 @@ input, textarea, select
   overflow: visible
   border: 2px solid $ink
   border-radius: 0
-  background: $accent-yellow
+  background-color: $raised
+  background-image: radial-gradient(ellipse 60% 90% at 15% 20%, rgba($wash-rose, .3) 0%, transparent 55%), linear-gradient(135deg, rgba($wash-slate, .22) 0%, transparent 60%)
+  background-repeat: repeat, no-repeat
+  background-position: 0 0, center
+  background-size: 100% 100%, 100% 100%
   color: $ink
   box-shadow: none
 
@@ -737,7 +768,8 @@ input, textarea, select
   text-transform: uppercase
 
 .post-header
-  background: $raised
+  background-color: $raised
+  background-image: radial-gradient(ellipse 60% 90% at 15% 20%, rgba($wash-rose, .3) 0%, transparent 55%), linear-gradient(135deg, rgba($wash-slate, .22) 0%, transparent 60%)
 
 .post-header__meta > * + *::before
   content: "/"
@@ -771,7 +803,9 @@ input, textarea, select
 
 .collection-row:hover
   border-color: $ink
-  background: $accent-yellow
+  background-color: $accent-yellow
+  background-image: radial-gradient(ellipse 80% 70% at 15% 20%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(90deg, rgba($wash-slate, .2) 0%, transparent 60%)
+  color: $ink
   transform: translateX(2px)
 
 .collection-row > *
@@ -817,7 +851,7 @@ input, textarea, select
 
 .album-item__specs
   border: 1px solid $ink
-  background: $accent-yellow
+  background: $raised
   font-family: $font-family-mono
 
 .album-item__specs div
@@ -959,7 +993,11 @@ input, textarea, select
 .about-lede
   border: 2px solid $ink
   border-radius: 0
-  background: $raised
+  background-color: $raised
+  background-image: radial-gradient(ellipse 70% 80% at 20% 30%, rgba($wash-slate, .3) 0%, transparent 55%), linear-gradient(135deg, rgba($wash-apricot, .25) 0%, transparent 60%)
+  background-repeat: repeat, no-repeat
+  background-position: 0 0, center
+  background-size: 100% 100%, 100% 100%
   color: $ink
   font-family: $font-family-mono
   font-size: 1.9rem
@@ -1031,20 +1069,20 @@ input, textarea, select
   box-shadow: none
 
 .highlight
-  color: $paper
+  color: $ink
 
 .highlight .c, .highlight .cm, .highlight .cp, .highlight .c1, .highlight .cs
-  color: #9d9a91
+  color: #9d9484
 
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt
-  color: $paper
+  color: $ink
   font-weight: 700
 
 .highlight .s, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .s1, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .ss
-  color: #cbc7bb
+  color: #c5b896
 
 .highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo
-  color: #ded9cc
+  color: #a8b87e
 
 .highlight .nf, .highlight .nc, .highlight .na
   color: #ffffff

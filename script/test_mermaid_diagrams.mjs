@@ -187,15 +187,15 @@ await initMermaidDiagrams(document, mermaid);
 
 assert.equal(runQuery, '.mermaid');
 assert.equal(options.theme, 'base');
-assert.equal(options.themeVariables.background, '#f3f1e8');
-assert.equal(options.themeVariables.primaryTextColor, '#171714');
-assert.equal(options.themeVariables.lineColor, '#4b4943');
-assert.equal(options.themeVariables.actorBkg, '#f8f6ef');
-assert.equal(options.themeVariables.actorBorder, '#716b61');
-assert.equal(options.themeVariables.secondaryColor, '#ebe8dd');
-assert.equal(options.themeVariables.tertiaryColor, '#e2ded0');
-assert.match(options.themeCSS, /rect\.actor[\s\S]+fill: #f8f6ef/);
-assert.match(options.themeCSS, /text\.actor[\s\S]+fill: #171714/);
+assert.equal(options.themeVariables.background, '#151619');
+assert.equal(options.themeVariables.primaryTextColor, '#eae6dc');
+assert.equal(options.themeVariables.lineColor, '#a39b8d');
+assert.equal(options.themeVariables.actorBkg, '#26292f');
+assert.equal(options.themeVariables.actorBorder, '#8a8478');
+assert.equal(options.themeVariables.secondaryColor, '#1d1f24');
+assert.equal(options.themeVariables.tertiaryColor, '#2e3239');
+assert.match(options.themeCSS, /rect\.actor[\s\S]+fill: #26292f/);
+assert.match(options.themeCSS, /text\.actor[\s\S]+fill: #eae6dc/);
 assert.doesNotMatch(options.themeCSS, /#1857ff|#fff2bf|#9b6a00/);
 
 const zoom = document.querySelector('.mermaid-zoom');
