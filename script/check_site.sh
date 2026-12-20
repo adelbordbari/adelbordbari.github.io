@@ -68,20 +68,11 @@ grep -q 'overflow-wrap: anywhere' _sass/basic.sass
 grep -q '\.mermaid' _sass/basic.sass
 grep -q 'figcaption' _sass/basic.sass
 grep -q 'grid-template-columns: 1fr' _sass/classes.sass
-grep -q 'View my Last.fm profile' _includes/lastfm.html
-grep -q 'user.getrecenttracks' _includes/lastfm.html
-grep -q 'ws.audioscrobbler.com' _includes/lastfm.html
-grep -q 'lastfm_api_key:' _config.yml
-if grep -q 'recentfm.rknight.me' _includes/lastfm.html; then
-  echo "Dead recentfm service must not be referenced; it rickrolls every username." >&2
-  exit 1
-fi
 grep -q 'View my Letterboxd profile' _includes/letterboxd.html
 grep -q 'persian-content.js' _includes/letterboxd.html
 grep -q 'feed-layout.js' _includes/letterboxd.html
 grep -q 'feedLayout.limitFeed' _includes/letterboxd.html
 grep -q 'annotatePersianElements' _includes/letterboxd.html
-grep -q 'noscript' _includes/lastfm.html
 grep -q 'noscript' _includes/letterboxd.html
 grep -q 'Perhaps if I make myself write I shall find out what is wrong with me.' _includes/archive.html
 grep -q 'catalog-table' _includes/archive.html

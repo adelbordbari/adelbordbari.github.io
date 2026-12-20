@@ -364,14 +364,6 @@ async function testActivity(cdp, baseUrl) {
         '</div>';
       window.feedLayout.limitFeed(wrapper);
 
-      const lastfm = document.querySelector('.atomic-widget--lastfm');
-      lastfm.innerHTML =
-        '<div class="recent-played">' +
-        '<img class="recent-played-art" alt="" ' +
-        'src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">' +
-        '<span class="recent-played-track">Track by Artist</span>' +
-        '</div>';
-
       const borderWidths = (element) => {
         const style = getComputedStyle(element);
         return {
@@ -381,14 +373,11 @@ async function testActivity(cdp, baseUrl) {
           left: parseFloat(style.borderLeftWidth),
         };
       };
-      const art = document.querySelector('.recent-played-art').getBoundingClientRect();
       const modules = [...document.querySelectorAll('.utility-module')];
       return {
-        art: { width: art.width, height: art.height },
         dividers: wrapper.querySelectorAll('.letterboxd-embed-tc-divider').length,
         entries: wrapper.querySelectorAll('.letterboxd-embed-tc-diary-entry').length,
         letterboxdBorders: borderWidths(wrapper),
-        lastfmBorders: borderWidths(document.querySelector('.recent-played')),
         moduleBorders: modules.map(borderWidths),
       };
     })()`);
@@ -398,16 +387,9 @@ async function testActivity(cdp, baseUrl) {
 
   assert.equal(activity.entries, 3, 'activity fixture must retain three film entries');
   assert.equal(activity.dividers, 2, 'activity fixture must retain two internal dividers');
-  almostEqual(activity.art.width, 88, 0.1, 'Last.fm artwork width');
-  almostEqual(activity.art.height, 88, 0.1, 'Last.fm artwork height');
   for (const borders of activity.moduleBorders) {
     assert.deepEqual(borders, { top: 2, right: 2, bottom: 2, left: 2 });
   }
-  assert.deepEqual(
-    activity.lastfmBorders,
-    { top: 1, right: 0, bottom: 0, left: 0 },
-    'Last.fm content should use only an internal top rule'
-  );
   assert.deepEqual(
     activity.letterboxdBorders,
     { top: 1, right: 0, bottom: 0, left: 0 },

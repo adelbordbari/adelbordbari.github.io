@@ -4,11 +4,7 @@ description: "A personal notebook for software, records, stories, reviews, and o
 url: "https://adelbordbari.github.io"
 baseurl: ""
 permalink: /:title/
-lastfm_username: "thenitwit"
-# Free key from https://www.last.fm/api/account — the Last.fm widget fetches
-# user.getrecenttracks directly from the browser (CORS is open). Leave empty
-# and the widget degrades to the profile-link fallback.
-lastfm_api_key: ""
+
 lang: "en"
 excerpt_separator: "\n\n\n"
 date_format: "%B %d, %Y"
