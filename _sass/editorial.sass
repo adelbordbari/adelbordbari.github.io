@@ -93,7 +93,7 @@ blockquote
 \:not(pre) > code
   border: 1px solid $rule-strong
   border-radius: 0
-  background: $accent-yellow
+  background: $wash-yellow
   color: $ink
 
 pre
@@ -112,7 +112,7 @@ th, td
   border-color: $ink
 
 th
-  background: $accent-blue
+  background: $wash-blue
   color: $ink
   border-top-color: $ink
   letter-spacing: .08em
@@ -242,7 +242,8 @@ input, textarea, select
 .site-identity__label
   width: fit-content
   padding: .18rem .32rem
-  background: $accent-blue
+  background: $wash-blue
+  border: 1px solid $border-blue
   color: $ink
 
 .title
@@ -274,7 +275,7 @@ input, textarea, select
 .site-nav a.selected,
 .site-footer .site-nav a:hover,
 .site-footer .site-nav a.selected
-  background: $accent-red
+  background: $wash-red
   color: $ink
   box-shadow: 2px 2px 0 $accent-blue
   transform: translate(-1px, -1px)
@@ -292,7 +293,7 @@ input, textarea, select
 .site-footer__copy .utility-label
   padding: .22rem .35rem
   border: 1px solid $ink
-  background: $accent-yellow
+  background: $wash-yellow
   color: $ink
 
 // Homepage cover
@@ -343,7 +344,7 @@ input, textarea, select
   gap: 1rem
   padding: clamp(1.4rem, 3vw, 2.5rem) clamp(1.2rem, 3vw, 2.3rem) 5.5rem
   border-left: 1px solid $ink
-  background: $accent-blue
+  background: linear-gradient(180deg, $wash-blue, transparent)
   color: $ink
 
 .site-cover__primary .utility-label
@@ -395,7 +396,7 @@ input, textarea, select
   width: fit-content
   margin-top: .9rem
   padding: .25rem .4rem
-  background: $accent-red
+  background: $wash-red
   color: $ink
   font-family: $font-family-mono
   font-size: .62rem
@@ -452,7 +453,7 @@ input, textarea, select
 
 .catalog-row:not(.catalog-row--head):hover
   border-color: $ink
-  background-color: $accent-yellow
+  background-color: $wash-yellow
   background-image: radial-gradient(ellipse 80% 70% at 15% 20%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(90deg, rgba($wash-slate, .2) 0%, transparent 60%)
   color: $ink
   transform: translateX(2px)
@@ -476,7 +477,7 @@ input, textarea, select
 .catalog-row--head
   min-height: 2.2rem
   border: 0
-  background: $accent-blue
+  background: $wash-blue
   color: $ink
   font-size: .61rem
   letter-spacing: .1em
@@ -492,13 +493,13 @@ input, textarea, select
   background: $raised
 
 .catalog-row:not(.catalog-row--head):nth-child(4n + 3) .catalog-kind
-  background: $accent-yellow
+  background: $wash-yellow
 
 .catalog-row:not(.catalog-row--head):nth-child(4n + 4) .catalog-kind
-  background: $accent-blue
+  background: $wash-blue
 
 .catalog-row:not(.catalog-row--head):nth-child(4n + 5) .catalog-kind
-  background: $accent-red
+  background: $wash-red
 
 // Stories hub
 .stories-index
@@ -520,7 +521,7 @@ input, textarea, select
   transition: background-color .08s steps(2, end), transform .08s steps(2, end)
 
 .story-card:hover
-  background-color: $accent-yellow
+  background-color: $wash-yellow
   background-image: radial-gradient(ellipse 80% 70% at 20% 20%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(135deg, rgba($wash-slate, .2) 0%, transparent 60%)
   color: $ink
   transform: translate(-2px, -2px)
@@ -570,7 +571,7 @@ input, textarea, select
   background-size: 100% 100%, 100% 100%
 
 .story-card:last-child
-  background-color: $accent-blue
+  background-color: $wash-blue
   background-image: radial-gradient(ellipse 70% 80% at 80% 20%, rgba($wash-slate, .35) 0%, transparent 55%), linear-gradient(225deg, rgba($wash-sage, .2) 0%, transparent 60%)
   background-repeat: repeat, no-repeat
   background-position: 0 0, center
@@ -623,7 +624,7 @@ input, textarea, select
   content: " ->"
 
 .project-catalog .catalog-row:not(.catalog-row--head) .project-type
-  background: $accent-blue
+  background: $wash-blue
   color: $ink
 
 .project-catalog .catalog-row:not(.catalog-row--head) .project-actions
@@ -690,10 +691,10 @@ input, textarea, select
 
 .utility-module::before
   height: .42rem
-  background: $accent-blue
+  background: $wash-blue
 
 .utility-module:nth-child(even)::before
-  background: $accent-red
+  background: $wash-red
 
 .utility-module > .utility-label
   margin: .2rem 0 1rem
@@ -792,7 +793,7 @@ input, textarea, select
 
 .collection-row:hover
   border-color: $ink
-  background-color: $accent-yellow
+  background-color: $wash-yellow
   background-image: radial-gradient(ellipse 80% 70% at 15% 20%, rgba($wash-apricot, .4) 0%, transparent 55%), linear-gradient(90deg, rgba($wash-slate, .2) 0%, transparent 60%)
   color: $ink
   transform: translateX(2px)
@@ -886,7 +887,7 @@ input, textarea, select
 
 .pagination a:hover,
 .pagination .is-current
-  background: $accent-red
+  background: $wash-red
   color: $ink
   transform: translate(-1px, -1px)
 
@@ -1009,7 +1010,7 @@ input, textarea, select
 
 .contact-ledger__label
   color: $ink
-  background: $accent-yellow
+  background: $wash-yellow
   font-family: $font-family-mono
   font-size: .62rem
   letter-spacing: .1em
@@ -1048,7 +1049,7 @@ input, textarea, select
   background: $rule
 
 .reading-progress__fill
-  background: $accent-red
+  background: linear-gradient(90deg, $accent-blue 0 34%, $accent-green 34% 58%, $accent-orange 58% 78%, $accent-red 78% 100%)
 
 .post-cover
   padding: .35rem
