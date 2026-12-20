@@ -1,0 +1,1474 @@
+---
+title: "My Syllabus"
+layout: "post"
+---
+
+# My Syllabus
+
+I wanted to improve my skills, so I created a syllabus for learning, based on my current skills, goals, career, favorites, and roadmaps.
+
+Below is the complete curriculum, organized by topic in suggested study order. Each topic contains every individual learning item from the syllabus.
+
+## Table of Contents
+
+- [01. Python Programming](#topic-01-python-programming)
+- [02. Computer Science and Data Structures](#topic-02-computer-science-and-data-structures)
+- [03. Computer Architecture and Runtime Fundamentals](#topic-03-computer-architecture-and-runtime-fundamentals)
+- [04. Linux and Operating Systems](#topic-04-linux-and-operating-systems)
+- [05. Networking](#topic-05-networking)
+- [06. Git and Collaboration](#topic-06-git-and-collaboration)
+- [07. Architecture and Engineering Practice](#topic-07-architecture-and-engineering-practice)
+- [08. Django and Python Web Serving](#topic-08-django-and-python-web-serving)
+- [09. API Design](#topic-09-api-design)
+- [10. Relational Databases and PostgreSQL](#topic-10-relational-databases-and-postgresql)
+- [11. Non-Relational and Analytical Databases](#topic-11-non-relational-and-analytical-databases)
+- [12. Caching and Redis](#topic-12-caching-and-redis)
+- [13. Messaging and Asynchronous Work](#topic-13-messaging-and-asynchronous-work)
+- [14. Data Pipelines](#topic-14-data-pipelines)
+- [15. System Design](#topic-15-system-design)
+- [16. Distributed Systems and Reliability](#topic-16-distributed-systems-and-reliability)
+- [17. Security](#topic-17-security)
+- [18. Testing and Software Quality](#topic-18-testing-and-software-quality)
+- [19. Docker and Containers](#topic-19-docker-and-containers)
+- [20. Cloud Infrastructure](#topic-20-cloud-infrastructure)
+- [21. Infrastructure as Code](#topic-21-infrastructure-as-code)
+- [22. CI/CD and Release Engineering](#topic-22-ci-cd-and-release-engineering)
+- [23. Kubernetes and Orchestration](#topic-23-kubernetes-and-orchestration)
+- [24. Observability](#topic-24-observability)
+- [25. Site Reliability and Production Operations](#topic-25-site-reliability-and-production-operations)
+- [26. Platform Engineering](#topic-26-platform-engineering)
+- [27. FinOps and Cloud Cost Optimization](#topic-27-finops-and-cloud-cost-optimization)
+- [28. Hands-On Systems](#topic-28-hands-on-systems)
+- [29. AI-Assisted Engineering and Automation](#topic-29-ai-assisted-engineering-and-automation)
+- [30. Interview and Professional Skills](#topic-30-interview-and-professional-skills)
+- [31. Advanced and Optional Specializations](#topic-31-advanced-and-optional-specializations)
+
+---
+
+<a id="topic-01-python-programming"></a>
+## 01. Python Programming
+
+- Python syntax and core semantics
+- Variables, expressions, and control flow
+- Lists
+- Tuples
+- Dictionaries
+- Sets
+- Functions and argument handling
+- Modules and packages
+- Object-oriented programming
+- Classes and objects
+- Composition
+- Inheritance
+- Polymorphism
+- Abstract base classes
+- Exceptions and error handling
+- Context managers
+- Iterators and iterables
+- Generators
+- Decorators
+- Closures
+- Type hints
+- Dataclasses
+- Python data model and magic methods
+- Mutable versus immutable objects
+- Shallow versus deep copying
+- Equality versus identity
+- Reference counting and garbage collection
+- Python memory profiling
+- The Global Interpreter Lock
+- Threading
+- Multiprocessing
+- asyncio
+- Coroutines, tasks, and event loops
+- Blocking versus non-blocking operations
+- Race conditions and synchronization
+- Virtual environments
+- Dependency management
+- Python packaging
+- Logging
+- Debugging with pdb and IDE tools
+- CPU and memory profiling
+- Linting and formatting
+- Secure dependency management
+- Python standard library for files, paths, dates and HTTP
+- Python CLI utilities and scripting
+- pyproject.toml and reproducible Python environments
+- Dependency version pinning and lockfiles
+- API clients with requests/httpx
+- Async I/O cancellation, timeouts and task groups
+- Thread safety of shared Python objects
+- Python process workers and worker sizing
+- pytest fundamentals
+- Environment-aware application configuration
+- Data serialization and JSON encoding
+- Text encoding, Unicode and UTF-8
+- Timezone-aware datetime handling and UTC
+- Python secure coding conventions
+- Comprehensions and idiomatic iteration
+- Argument unpacking (*args and **kwargs)
+- Callable protocols and interfaces
+- Profiling a real slow Python endpoint
+
+<a id="topic-02-computer-science-and-data-structures"></a>
+## 02. Computer Science and Data Structures
+
+- Time complexity
+- Space complexity
+- Big-O reasoning
+- Arrays and dynamic arrays
+- Hash tables
+- Stacks and queues
+- Linked lists
+- Heaps and priority queues
+- Trees
+- Binary search trees
+- Graphs
+- Tries
+- Sorting algorithms
+- Binary search
+- Breadth-first search
+- Depth-first search
+- Recursion
+- Sliding-window techniques
+- Two-pointer techniques
+- Basic dynamic programming
+- Producer-consumer problem
+- Locks, semaphores, and mutexes
+- Deadlocks and starvation
+- Hash sets and membership complexity
+- Hashing fundamentals and collision handling
+- Array versus linked-list trade-offs
+- Algorithmic space/time trade-offs
+- Graph traversal use cases in service dependencies
+- Basic bitwise operations and hexadecimal
+- Serialization/deserialization costs
+- Queues as buffers and bounded queues
+- Atomic operations
+- Thread safety
+- Concurrency versus parallelism
+- Async I/O versus multithreading versus multiprocessing
+
+<a id="topic-03-computer-architecture-and-runtime-fundamentals"></a>
+## 03. Computer Architecture and Runtime Fundamentals
+
+- CPU cores, processes and threads
+- CPU execution versus I/O waiting
+- RAM, caches, disks and network I/O
+- CPU cache hierarchy
+- Memory allocation and memory pressure
+- Virtual memory, paging and swapping
+- User mode versus kernel mode
+- System calls and context switching
+- File descriptors, sockets and OS handles
+- Interrupts and scheduling basics
+- Concurrency versus parallelism
+- Race conditions and thread safety
+- Locks, semaphores and atomics
+- Deadlocks, starvation and scheduling
+- Async I/O, event loops and worker pools
+- Serialization formats JSON, YAML, XML, CSV and protobuf
+- Unicode/UTF-8 and text encodings
+- Timestamp, clock and timezone accuracy
+- Binary/hexadecimal numbers and bitwise operations
+- Measuring CPU, memory and I/O bottlenecks
+
+<a id="topic-04-linux-and-operating-systems"></a>
+## 04. Linux and Operating Systems
+
+- Files and directories
+- Absolute and relative paths
+- File permissions
+- Users and groups
+- Processes
+- Threads
+- Process IDs and parent processes
+- Signals
+- Graceful shutdown
+- Environment variables
+- Standard input, output, and error
+- Pipes and redirection
+- Shell scripting
+- Bash fundamentals
+- Filesystem mounts
+- Disk usage and inode usage
+- Memory and swap
+- CPU and load averages
+- File descriptors
+- Ports and sockets
+- Process resource limits
+- Service management with systemd
+- Linux logs and the journal
+- Scheduled tasks with cron
+- Package management
+- SSH
+- Basic firewall management
+- Process inspection tools
+- ps
+- top and htop
+- lsof
+- strace
+- Network inspection tools
+- curl
+- dig
+- ss
+- ping
+- traceroute
+- tcpdump
+- Filesystem hierarchy (/etc, /var, /proc, /sys, /run)
+- Hard links and symbolic links
+- umask, sudo and ownership inheritance
+- ACLs and special permission bits
+- Filesystem types and /etc/fstab
+- Logical Volume Manager (LVM) basics
+- systemd unit configuration and dependencies
+- systemd timers
+- Linux namespaces and cgroups
+- User space versus kernel space
+- System calls
+- Virtual memory, paging and swapping
+- Out-of-memory killer and OOM diagnostics
+- Linux process and file descriptor limits
+- Linux process scheduling and context switches
+- Network interface and routing diagnostics
+- nftables/iptables basics
+- sysctl and kernel parameters
+- journalctl filtering and service startup diagnosis
+- find, xargs, sort, uniq, head and tail
+- grep, sed and awk
+- jq and yq for machine-readable data
+- Regular expressions for operations
+- Bash exit codes, safe quoting and traps
+- Bash set -euo pipefail and pitfalls
+- Cron versus systemd timers
+- Disk I/O diagnostics and filesystem corruption awareness
+- File descriptor leaks and socket exhaustion
+- SSH keys and remote access hardening
+- Running a Linux service safely under systemd
+
+<a id="topic-05-networking"></a>
+## 05. Networking
+
+- IP addresses
+- IPv4 fundamentals
+- IPv6 overview
+- Subnets and CIDR notation
+- Routing
+- Network Address Translation
+- Private and public networks
+- Ports
+- Sockets
+- DNS
+- Record types
+- Recursive resolution
+- DNS caching and TTL
+- TCP
+- Connection establishment
+- Reliable ordered delivery
+- Retransmission
+- Flow control
+- Congestion control
+- Connection termination
+- UDP
+- QUIC overview
+- TLS
+- Certificates
+- Certificate authorities
+- Encryption in transit
+- TLS handshake
+- HTTP/1.1
+- HTTP/2
+- HTTP/3 overview
+- HTTP methods
+- HTTP status codes
+- HTTP headers
+- Cookies
+- Keep-alive connections
+- Connection pooling
+- Reverse proxies
+- Forward proxies
+- Load balancers
+- Layer-4 load balancing
+- Layer-7 load balancing
+- CDNs
+- Firewalls and security groups
+- WebSockets
+- Server-Sent Events
+- OSI versus TCP/IP models
+- IP packet flow through a service request
+- IPv6 addressing and dual-stack considerations
+- DNS A, AAAA, CNAME, MX, TXT and NS records
+- Authoritative versus recursive resolvers
+- DNS failure diagnosis
+- TCP handshake and half-open connections
+- TCP keepalive, TIME_WAIT and connection reuse
+- TCP timeouts and broken connections
+- Head-of-line blocking and HTTP versions
+- HTTP caching and Cache-Control headers
+- HTTP conditional requests, ETag and Last-Modified
+- HTTP request deadlines and response compression
+- TLS certificate chains and trust validation
+- Certificate expiry and automated rotation
+- Mutual TLS (mTLS)
+- Public key infrastructure (PKI) fundamentals
+- L4 versus L7 proxies and load balancing
+- Load-balancing algorithms
+- Load-balancer health checks and connection draining
+- Private endpoints, peering and VPN basics
+- CDN behavior and cache invalidation
+- Forwarded headers and trusted proxy boundaries
+- NGINX configuration and troubleshooting
+- openssl s_client for TLS debugging
+- Wireshark packet capture basics
+- Server-sent events versus WebSockets
+
+<a id="topic-06-git-and-collaboration"></a>
+## 06. Git and Collaboration
+
+- Repositories, commits, and branches
+- Merging
+- Rebasing
+- Conflict resolution
+- Pull requests
+- Code review
+- Tags and releases
+- Reverting and resetting
+- Interactive rebase
+- Commit hygiene
+- Trunk-based development
+- GitFlow awareness
+- Cherry-pick and reflog recovery
+- Git remotes and remote tracking
+- Git stash and worktrees
+- Branch protection and required CI checks
+- Semantic versioning
+- Changelogs and release notes
+- Collaborative issue and PR workflows
+- Code ownership and review etiquette
+- Git commit signing and supply-chain awareness
+
+<a id="topic-07-architecture-and-engineering-practice"></a>
+## 07. Architecture and Engineering Practice
+
+- Requirement clarification
+- Identifying invariants
+- Tradeoff analysis
+- Avoiding premature complexity
+- Modular monolith design
+- Service-boundary design
+- Domain modeling
+- Dependency management
+- Failure-mode analysis
+- Performance analysis
+- Security-by-design
+- Operability-by-design
+- Backward-compatible changes
+- Technical documentation
+- Architecture diagrams
+- Architecture decision records
+- Migration planning
+- Technical-debt management
+- DRY, KISS and YAGNI principles
+- Separation of concerns
+- Programming to interfaces
+- Composition over inheritance
+- Factory design pattern
+- Strategy design pattern
+- Adapter design pattern
+- Repository design pattern
+- Observer design pattern
+- Functional programming fundamentals
+- Layered architecture
+- Hexagonal/ports-and-adapters architecture
+- Domain-driven design (DDD) basics
+- Bounded contexts
+- Designing secure and observable services by default
+- API change management and version evolution
+- Performance budgets and capacity estimation
+- Code organization and reusable modules
+- Linters, formatters and automated quality gates
+- Library, SDK and package versioning
+- System-level design reviews and alternative analysis
+- Designing systems for operability and failure recovery
+- Code smells recognition (Refactoring.Guru)
+- Refactoring techniques: Extract Method/Class, Replace Inheritance with Delegation
+
+<a id="topic-08-django-and-python-web-serving"></a>
+## 08. Django and Python Web Serving
+
+- Django project and application structure
+- Settings and environment configuration
+- URL routing
+- Views
+- Models
+- Templates
+- Forms
+- Django admin
+- Middleware
+- Request-response lifecycle
+- Authentication system
+- Authorization and permissions
+- Sessions
+- Cookies
+- Input validation
+- Error handling
+- Custom management commands
+- Database migrations
+- Migration compatibility
+- Django ORM query construction
+- select_related()
+- prefetch_related()
+- N+1 query detection
+- Transactions with transaction.atomic()
+- Row locking with select_for_update()
+- Django caching framework
+- Static-file handling
+- User-uploaded media handling
+- Signals
+- WSGI
+- ASGI
+- Gunicorn
+- Uvicorn
+- Nginx with Django
+- Django REST Framework
+- Serializers
+- API views
+- ViewSets
+- Routers
+- Authentication
+- Permissions
+- Throttling
+- Pagination
+- Django security settings
+- Django performance profiling
+- Django testing
+- Function-based versus class-based views
+- Django application lifecycle and initialization
+- Django configuration via secrets and environment
+- Django model constraints and validation
+- Django querysets, lazy evaluation and query caching
+- Django query plan inspection
+- Database connection management in Django
+- Django production deployment checklist
+- Django allowed hosts, proxy headers and HTTPS settings
+- Django CSRF and CORS integration
+- Django permission checks for individual objects
+- DRF custom exceptions and consistent error responses
+- DRF schema generation/OpenAPI
+- DRF authentication/permission classes
+- DRF filtering and ordering
+- Django testing with pytest-django
+- Django migration squashing and pitfalls
+- Serving static assets with reverse proxy or object storage
+- Streaming responses and file uploads
+- Asynchronous Django views and limitations
+- Django REST API performance and profiling
+
+<a id="topic-09-api-design"></a>
+## 09. API Design
+
+- Resource modeling
+- REST constraints
+- HTTP method semantics
+- Safe and idempotent operations
+- Status-code selection
+- Request and response schemas
+- Input validation
+- Consistent error responses
+- Pagination
+- Offset pagination
+- Cursor pagination
+- Filtering
+- Sorting
+- Search
+- API versioning
+- Backward compatibility
+- Idempotency keys
+- Rate limiting
+- Authentication versus authorization
+- Session authentication
+- Token authentication
+- JWT
+- OAuth 2.0
+- OpenID Connect
+- API keys
+- Role-based access control
+- Attribute-based access control
+- Webhooks
+- Webhook signatures
+- Webhook retries and deduplication
+- File-upload APIs
+- Presigned object-storage uploads
+- OpenAPI documentation
+- Contract compatibility
+- GraphQL fundamentals
+- gRPC fundamentals
+- Protocol Buffers
+- API gateway fundamentals
+- API contract-first development
+- OpenAPI schema validation
+- Consistent problem-detail error schemas
+- Request timeout, deadline and cancellation propagation
+- Graceful shutdown of an HTTP API
+- Health, readiness and startup endpoints
+- API resource-level authorization (BOLA/IDOR)
+- Signed webhook verification and replay prevention
+- Third-party API dependency failure handling
+- Client SDK usability and API documentation
+- Content negotiation and media types
+- Long-running operations and asynchronous API workflows
+- Streaming, ranged downloads and upload limits
+- Caching and conditional API responses
+- API key scope and rotation
+- Service-to-service authentication
+- Rate-limit headers and retry-after behavior
+- gRPC service and Protocol Buffers schemas
+
+<a id="topic-10-relational-databases-and-postgresql"></a>
+## 10. Relational Databases and PostgreSQL
+
+- SQL fundamentals
+- Tables, rows, and columns
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Check constraints
+- Joins
+- Aggregation
+- Subqueries
+- Common table expressions
+- Window functions
+- Schema design
+- Normalization
+- Denormalization tradeoffs
+- Index fundamentals
+- B-tree indexes
+- Hash indexes
+- Composite indexes
+- Index column ordering
+- Index selectivity
+- Covering indexes
+- Partial indexes
+- Query planners
+- EXPLAIN and EXPLAIN ANALYZE
+- Query optimization
+- Transactions
+- ACID properties
+- Isolation levels
+- MVCC
+- Row and table locks
+- Optimistic concurrency control
+- Pessimistic concurrency control
+- Deadlocks
+- Write-ahead logging
+- Connection pooling
+- PgBouncer
+- Database migrations
+- Expand-and-contract migrations
+- Backups
+- Restore testing
+- Point-in-time recovery
+- Replication
+- Primary-replica architecture
+- Replication lag
+- Read replicas
+- Failover
+- Partitioning
+- Sharding
+- Database monitoring
+- SQL injection prevention and parameterized queries
+- Index maintenance and index bloat
+- VACUUM, ANALYZE and autovacuum fundamentals
+- PostgreSQL JSONB basics
+- Transaction boundary design
+- Long-running transactions and locking
+- Read-only replica routing
+- PostgreSQL WAL fundamentals
+- Safe online database schema changes
+- Database connection exhaustion
+- Database query statistics and slow query logging
+- Basic query planner statistics
+- Database encryption and access controls
+- Database backup scheduling and retention
+- Point-in-time recovery hands-on exercise
+- Data restoration after accidental deletion
+- Data lifecycle, retention and deletion
+
+<a id="topic-11-non-relational-and-analytical-databases"></a>
+## 11. Non-Relational and Analytical Databases
+
+- SQL versus NoSQL selection
+- Key-value databases
+- Document databases
+- Wide-column databases
+- Time-series databases
+- Search engines
+- OLTP versus OLAP
+- Row-oriented versus column-oriented storage
+- Data partitioning
+- Retention policies
+- ClickHouse fundamentals
+- Elasticsearch/OpenSearch fundamentals
+- Object storage
+- Graph databases overview
+- NoSQL consistency and modeling trade-offs
+- Choosing storage by access patterns
+- Managed NoSQL services
+- Object, block and file storage differences
+- S3/GCS/Azure Blob object versioning
+- Object storage lifecycle and retention rules
+- Presigned download URLs
+- Object storage IAM permissions and encryption
+- Storage durability versus availability
+- Data migration between storage systems
+- Search indexing and search relevance fundamentals
+
+<a id="topic-12-caching-and-redis"></a>
+## 12. Caching and Redis
+
+- Why caching reduces latency and load
+- Cache-aside pattern
+- Read-through caching
+- Write-through caching
+- Write-back caching
+- Cache invalidation
+- TTL selection
+- Eviction policies
+- Cache consistency
+- Cache stampedes
+- Cache penetration
+- Hot keys
+- Request coalescing
+- Stale-while-revalidate
+- Redis data structures
+- Redis persistence
+- Redis replication
+- Redis clustering
+- Distributed locks and their limitations
+- CDN caching
+- HTTP cache headers
+- Cache eviction under memory pressure
+- Write-behind consistency and failure implications
+- Redis strings, hashes, sets, sorted sets and streams
+- Redis transaction and atomic command behavior
+- Redis memory sizing and monitoring
+- Redis high availability with Sentinel overview
+- Distributed cache topology
+- Cache key design and versioning
+- Cache warming strategies
+- Cache hit ratio and metrics
+- Graceful degradation when Redis is unavailable
+
+<a id="topic-13-messaging-and-asynchronous-work"></a>
+## 13. Messaging and Asynchronous Work
+
+- Synchronous versus asynchronous work
+- Background jobs
+- Producer-consumer model
+- Message queues
+- Publish-subscribe systems
+- Celery
+- RabbitMQ fundamentals
+- Kafka fundamentals
+- Exchanges, queues, and routing keys
+- Topics and partitions
+- Consumer groups
+- Offsets
+- Message acknowledgements
+- Retry policies
+- Exponential backoff
+- Dead-letter queues
+- Message ordering
+- At-most-once delivery
+- At-least-once delivery
+- Exactly-once claims and limitations
+- Idempotent consumers
+- Transactional outbox
+- Inbox and deduplication patterns
+- Poison-message handling
+- Backpressure
+- Queue-depth monitoring
+- Event schema evolution
+- Saga pattern
+- Event sourcing
+- CQRS
+- Choosing Kafka versus RabbitMQ versus SQS/NATS
+- NATS or managed cloud queue overview
+- Celery task signatures, retries and routing
+- Celery worker concurrency and supervision
+- Visibility timeouts and lease-based queues
+- Consumer lag and monitoring
+- Queue capacity planning
+- Message redelivery after worker crash
+- Dead-letter queue redrive and recovery
+- Event schema versioning
+- Message payload contracts and schema registry awareness
+- Retry jitter and retry budget
+- Idempotency keys across API and queue boundaries
+- Safe job cancellation and execution timeouts
+- Publishing events only after committed DB transactions
+
+<a id="topic-14-data-pipelines"></a>
+## 14. Data Pipelines
+
+- Data ingestion
+- Batch processing
+- Stream processing
+- Event time versus processing time
+- Data partitioning
+- Data retention
+- Schema evolution
+- Replay and reprocessing
+- Data quality validation
+- Deduplication
+- Log ingestion architecture
+- Metrics pipeline architecture
+- Object-storage-based data lakes
+- Warehouse fundamentals
+- Change Data Capture (CDC) overview
+- Data pipeline idempotence
+- Replay-safe consumers and checkpointing
+- Batch job scheduling and retries
+- Data pipeline alerts and observability
+- Handling malformed records and poison data
+- Schema registry basics
+- Data backfill and migration playbooks
+
+<a id="topic-15-system-design"></a>
+## 15. System Design
+
+- Functional requirements
+- Non-functional requirements
+- Invariants
+- Trust boundaries
+- Back-of-the-envelope estimation
+- Requests-per-second estimation
+- Storage estimation
+- Bandwidth estimation
+- Concurrency estimation
+- Latency
+- Throughput
+- Scalability
+- Availability
+- Reliability
+- Durability
+- Fault tolerance
+- Vertical scaling
+- Horizontal scaling
+- Stateless services
+- Stateful services
+- Load balancing
+- Replication
+- Partitioning
+- Sharding
+- Strong consistency
+- Eventual consistency
+- Read-after-write consistency
+- CAP theorem
+- PACELC
+- Monolithic architecture
+- Modular monoliths
+- Microservices
+- Service boundaries
+- API gateways
+- Service discovery
+- Reverse proxies
+- Failure-domain analysis
+- Single points of failure
+- Multi-region architecture
+- Build-versus-buy decisions
+- Cost-awareness
+- Designing with explicit failure assumptions
+- Architectural diagrams and request flow mapping
+- High availability across availability zones
+- Database scaling and query routing options
+- Horizontal scaling versus worker concurrency
+- Latency budgets and end-to-end request tracing
+- Load-balancer strategy and service discovery
+- API gateway versus direct service-to-service calls
+- Asynchronous architecture and queues
+- Bounded contexts and service ownership
+- Multi-tenant architecture options
+- Designing for graceful shutdown and safe deployments
+- Capacity planning for peak and average demand
+- Service-level objectives as design constraints
+- Documenting trade-offs and alternatives
+- Consistency requirements per operation
+- Object-oriented design interview practice (System Design Primer)
+- System design interview practice: URL shortener, rate limiter, pastebin, chat, feeds
+
+<a id="topic-16-distributed-systems-and-reliability"></a>
+## 16. Distributed Systems and Reliability
+
+- Partial failure
+- Network partitions
+- Timeouts
+- Retries
+- Exponential backoff
+- Retry jitter
+- Retry storms
+- Circuit breakers
+- Bulkheads
+- Backpressure
+- Load shedding
+- Idempotency
+- Duplicate processing
+- Ordering guarantees
+- Distributed transactions
+- Two-phase commit awareness
+- Distributed locking limitations
+- Clock and time problems
+- Leader election overview
+- Consensus overview
+- Raft overview
+- Quorum reads and writes
+- Graceful degradation
+- Disaster recovery
+- Recovery time objective
+- Recovery point objective
+- Cascading failures and dependency amplification
+- Retry amplification and bounded retry budgets
+- Hedged requests trade-offs
+- Service discovery and name resolution
+- Service-to-service communication and mTLS trade-offs
+- Replicated state and data consistency
+- Split-brain scenarios
+- Quorum and availability trade-offs
+- Logical clocks and event ordering basics
+- Distributed tracing of partial failures
+- Deadline propagation across service boundaries
+- Distributed transaction saga orchestration
+- Synchronous dependency fan-out risks
+
+<a id="topic-17-security"></a>
+## 17. Security
+
+- Authentication versus authorization
+- Least privilege
+- Defense in depth
+- Password hashing
+- Salting
+- Multi-factor authentication
+- Session security
+- Token security
+- OAuth 2.0 security
+- Role-based access control
+- Secrets management
+- Key rotation
+- Encryption in transit
+- Encryption at rest
+- SQL injection
+- Cross-site scripting
+- Cross-site request forgery
+- Server-side request forgery
+- CORS
+- Command injection
+- Path traversal
+- Insecure deserialization
+- Broken access control
+- Rate limiting
+- Audit logging
+- Dependency vulnerability scanning
+- Container-image scanning
+- Threat modeling
+- Security incident response
+- CIA triad
+- OWASP Top 10
+- OWASP API Security Top 10
+- Broken object-level authorization (BOLA/IDOR)
+- Broken object-property-level authorization
+- Broken function-level authorization
+- Business-flow abuse and resource exhaustion
+- Unsafe third-party API consumption
+- API inventory and shadow endpoints
+- Secure HTTP headers
+- Password reset and account recovery security
+- Token validation, audience and expiry checks
+- OIDC authentication fundamentals
+- OAuth 2.0 scopes and security trade-offs
+- HMAC and digital signatures
+- Symmetric versus asymmetric encryption
+- Encryption versus hashing
+- Certificate management and PKI
+- KMS and envelope encryption
+- Cloud IAM and least-privilege role design
+- Workload identity and temporary credentials
+- Vulnerability triage and patch management
+- SAST and DAST basics
+- Software composition analysis (SCA)
+- Secrets scanning in CI and Git
+- Infrastructure-as-code security scanning
+- Software bill of materials (SBOM)
+- Image signing and provenance
+- Supply chain levels for software artifacts (SLSA) overview
+- Audit trail integrity and security monitoring
+- Data minimization, PII, retention and deletion
+- GDPR awareness
+- SOC 2 / ISO 27001 awareness
+- Incident containment and credential rotation
+- File upload malware and content validation
+- Secure default configurations
+
+<a id="topic-18-testing-and-software-quality"></a>
+## 18. Testing and Software Quality
+
+- Unit testing
+- Integration testing
+- End-to-end testing
+- API testing
+- Database integration testing
+- Contract testing
+- Migration testing
+- Authentication and permission testing
+- Mocking and stubbing
+- Test fixtures and factories
+- Property-based testing
+- Load testing
+- Stress testing
+- Soak testing
+- Regression testing
+- Test coverage interpretation
+- Static analysis
+- Type checking
+- Code review
+- Refactoring
+- SOLID principles
+- Dependency injection
+- Clean architecture
+- Feature flags
+- Architecture decision records
+- Test pyramid and testing scope
+- pytest fixtures and parametrization
+- pytest-django and APIClient tests
+- Testcontainers or isolated service tests
+- Contract tests across service boundaries
+- Deterministic and hermetic testing
+- Flaky test detection and diagnosis
+- Smoke and health tests after deployment
+- Authorization and negative-path tests
+- Idempotency and concurrency tests
+- Backup/restore verification tests
+- Security regression testing
+- API schema compatibility testing
+- Load test metrics interpretation
+- Continuous testing in CI
+
+<a id="topic-19-docker-and-containers"></a>
+## 19. Docker and Containers
+
+- Images versus containers
+- Image layers
+- Container processes
+- Container isolation
+- Container filesystems
+- Dockerfiles
+- Build context
+- Layer caching
+- Multi-stage builds
+- Image registries
+- Bind mounts
+- Named volumes
+- Container networking
+- Port publishing
+- Docker Compose
+- Environment configuration
+- Secret handling
+- Running as a non-root user
+- PID 1 and signal handling
+- Graceful shutdown
+- Health checks
+- CPU and memory limits
+- Container logging
+- Image vulnerability scanning
+- Reproducible builds
+- Containers versus virtual machines
+- OCI image and runtime standards
+- Docker daemon architecture
+- containerd and container runtime interface (CRI)
+- Namespaces, cgroups and filesystem isolation
+- Image tagging versus immutable digests
+- .dockerignore and build context minimization
+- Container resource exhaustion and OOM diagnostics
+- Container debugging with docker exec/logs/inspect
+- Container image signing and verification
+- Container capabilities and seccomp awareness
+- Read-only filesystems and runtime hardening
+- Network bridge and DNS debugging in containers
+- Docker Compose service health and dependencies
+- Container registry authentication and permissions
+
+<a id="topic-20-cloud-infrastructure"></a>
+## 20. Cloud Infrastructure
+
+- Regions and availability zones
+- Virtual machines
+- Virtual networks
+- Public and private subnets
+- Routing tables
+- Security groups and firewalls
+- Managed load balancers
+- Managed relational databases
+- Object storage
+- Managed caches
+- Managed queues
+- Managed Kubernetes
+- DNS services
+- CDN services
+- Identity and access management
+- Service accounts and workload identities
+- Autoscaling
+- High-availability design
+- Backup and restore
+- Cost monitoring
+- Cloud provider fundamentals
+- AWS, GCP, or Azure depth in one provider
+- Cloud shared responsibility model
+- IaaS, PaaS, SaaS and serverless models
+- Cloud CLI and SDK proficiency
+- Cloud resource organization, accounts and tags
+- Cloud quotas and service limits
+- VPC/VNet peering
+- Internet gateway and NAT gateway
+- Network access control lists (NACLs)
+- Private endpoints and private service access
+- Cloud VPN and hybrid connectivity awareness
+- Managed application runtime platforms
+- Managed serverless functions
+- Cloud audit trails and activity logs
+- Cloud metrics and alerting
+- Cloud KMS and envelope encryption
+- Cloud security posture and configuration review
+- Multi-account/multi-project isolation
+- Backup policies and point-in-time restore
+- Cloud cost, budget and egress awareness
+- Infrastructure automation with cloud APIs
+- Cloud service selection and limits trade-offs
+
+<a id="topic-21-infrastructure-as-code"></a>
+## 21. Infrastructure as Code
+
+- Infrastructure-as-code principles
+- Terraform configuration
+- Providers and resources
+- Variables and outputs
+- Modules
+- State
+- Remote state
+- State locking
+- Plans and applies
+- Drift detection
+- Secret handling
+- Environment separation
+- Importing existing resources
+- Policy as code
+- Ansible or configuration-management fundamentals
+- Terraform/OpenTofu HCL syntax
+- Declarative versus imperative infrastructure
+- Terraform locals, expressions and data sources
+- for_each, count and dynamic blocks
+- Explicit and implicit resource dependencies
+- Provider constraints and lock files
+- Module design and versioning
+- Resource lifecycle, replacement and prevent_destroy
+- Secure Terraform state storage and permissions
+- Terraform state recovery and moved blocks
+- Terraform plan review before apply
+- Safe drift remediation
+- Terraform validation, fmt and tests
+- Terraform in CI/CD
+- Configuration management with Ansible
+- Ansible inventories, playbooks and roles
+- Idempotent configuration operations
+- Secrets encryption in Ansible/config management
+- Policy-as-code tools and enforcement overview
+
+<a id="topic-22-ci-cd-and-release-engineering"></a>
+## 22. CI/CD and Release Engineering
+
+- Continuous integration
+- Continuous delivery
+- Continuous deployment
+- Pipeline stages
+- Automated tests in pipelines
+- Build artifacts
+- Artifact registries
+- Container-image builds
+- Dependency caching
+- Security scanning
+- Environment promotion
+- Database migration deployment
+- Rolling deployment
+- Blue-green deployment
+- Canary deployment
+- Rollback strategies
+- Feature flags
+- GitHub Actions or GitLab CI
+- Release versioning
+- Supply-chain security
+- Pipeline triggers, dependencies and matrix builds
+- Job runners and hosted versus self-hosted agents
+- Required checks and protected deployments
+- Secret-free CI credentials via OIDC
+- Reproducible builds and dependency pinning
+- Automated smoke tests after deployment
+- Immutable release artifact promotion
+- Zero-downtime deployment
+- Automated health-based rollback
+- Progressive delivery and traffic shifting
+- Safe database schema rollout (expand/contract)
+- Supply-chain integrity and signing
+- Software bill of materials in CI
+- GitOps with Argo CD or Flux
+- Git as source of truth and drift reconciliation
+- Deployment runbooks and change communication
+- Pipeline troubleshooting and optimization
+
+<a id="topic-23-kubernetes-and-orchestration"></a>
+## 23. Kubernetes and Orchestration
+
+- Kubernetes architecture
+- Pods
+- Deployments
+- ReplicaSets
+- Services
+- Ingress
+- ConfigMaps
+- Secrets
+- Namespaces
+- Resource requests and limits
+- Liveness probes
+- Readiness probes
+- Startup probes
+- Rolling deployments
+- Rollbacks
+- Jobs and CronJobs
+- Horizontal Pod Autoscaler
+- Persistent volumes
+- StatefulSets
+- Service accounts
+- Kubernetes RBAC
+- Network policies
+- Pod scheduling
+- Taints and tolerations
+- Affinity and anti-affinity
+- Helm
+- Kubernetes debugging
+- Operators and custom resources
+- Control plane components and reconciliation loops
+- Kubernetes API server
+- Kubernetes scheduler
+- Kubernetes controller manager
+- etcd and desired-state storage
+- Kubelet and node agent
+- Container runtime on Kubernetes nodes
+- Kubernetes declarative manifests and desired state
+- DaemonSets
+- Init containers
+- Sidecar containers
+- Pod lifecycle and termination grace periods
+- ClusterIP, NodePort and LoadBalancer service types
+- CoreDNS and service discovery
+- Container Network Interface (CNI) overview
+- Kubernetes Gateway API overview
+- Kubernetes NetworkPolicy behavior and enforcement
+- PersistentVolumeClaims and StorageClasses
+- Container Storage Interface (CSI) overview
+- Volume mounts, access modes and reclaim policies
+- PodDisruptionBudgets
+- Topology spread constraints
+- Node affinity, pod affinity and anti-affinity
+- Kubernetes Quality of Service classes
+- Cluster Autoscaler / Karpenter overview
+- Vertical Pod Autoscaler awareness
+- ResourceQuotas and LimitRanges
+- Pod Security Admission and security contexts
+- Workload identity in Kubernetes
+- Kustomize basics
+- kubectl contexts, events, describe, logs and exec
+- kubectl rollout and troubleshooting
+- Metrics-server and Kubernetes metrics
+- Kubernetes upgrades and version skew
+- Custom Resource Definitions (CRDs)
+- etcd backup/restore awareness
+- Multicluster awareness
+
+<a id="topic-24-observability"></a>
+## 24. Observability
+
+- Structured logging
+- Log levels
+- Correlation IDs
+- Centralized logging
+- Metrics
+- Counters
+- Gauges
+- Histograms
+- Latency percentiles
+- Distributed tracing
+- Traces and spans
+- Context propagation
+- OpenTelemetry
+- Prometheus fundamentals
+- Grafana fundamentals
+- ELK or OpenSearch fundamentals
+- Application performance monitoring
+- Dashboards
+- Actionable alerting
+- Alert fatigue prevention
+- Synthetic monitoring
+- Monitoring versus observability
+- RED method (rate/errors/duration)
+- USE method (utilization/saturation/errors)
+- Four golden signals
+- PromQL querying and recording rules
+- Prometheus scrape and service discovery
+- Metric label/cardinality management
+- OpenTelemetry instrumentation and collectors
+- Trace sampling and overhead
+- Loki/Tempo/Jaeger alternatives
+- Centralized log retention and indexing
+- PII redaction and secret-safe logging
+- Request ID and trace ID propagation
+- Alert routing, severity and suppression
+- Symptom-based alert design
+- Service dashboards for throughput, latency and errors
+- Kubernetes/application/database visibility
+- Health checks versus synthetic availability probes
+- Profiling integration and continuous performance diagnosis
+
+<a id="topic-25-site-reliability-and-production-operations"></a>
+## 25. Site Reliability and Production Operations
+
+- Service-level indicators
+- Service-level objectives
+- Service-level agreements
+- Error budgets
+- Availability measurement
+- Tail-latency measurement
+- Capacity planning
+- On-call fundamentals
+- Incident response
+- Incident severity classification
+- Incident communication
+- Runbooks
+- Root-cause analysis
+- Blameless postmortems
+- Backup verification
+- Disaster-recovery testing
+- Failure injection
+- Chaos engineering fundamentals
+- Graceful degradation
+- Dependency failure planning
+- Production debugging
+- Reliability engineering and service ownership
+- SLI selection based on user journeys
+- SLO burn rates and alerting
+- Error budget policy and trade-offs
+- Runbooks with verification and rollback steps
+- On-call handover and escalation
+- Incident timeline reconstruction
+- Incident triage from metrics, logs and traces
+- Blameless corrective action tracking
+- Monitoring resource exhaustion and saturation
+- Redundancy and failure domains
+- High-availability failover testing
+- Recovery Time Objective (RTO) drills
+- Recovery Point Objective (RPO) validation
+- Backup retention and restore automation
+- Load shedding and circuit-breaker operations
+- Toil reduction with scripts and automation
+- Service capacity forecasts and autoscaling
+
+<a id="topic-26-platform-engineering"></a>
+## 26. Platform Engineering
+
+- Internal developer platforms
+- Self-service infrastructure
+- Golden paths
+- Service templates
+- Standardized CI/CD pipelines
+- Service catalogues
+- Platform APIs
+- Configuration management
+- Centralized secrets management
+- Policy enforcement
+- Developer experience
+- Multi-tenancy
+- Isolation boundaries
+- Artifact management
+- Environment provisioning
+- Platform observability
+- Platform reliability
+- Kubernetes platform operations
+- Cloud cost governance
+- Documentation and discoverability
+- Platform engineering as an internal product
+- Internal Developer Platform (IDP) components
+- Backstage or equivalent developer portal
+- Developer portal templates and service catalog metadata
+- Reusable Terraform modules for self-service
+- Self-service application provisioning
+- Self-service databases/caches/queues
+- Platform deployment golden path
+- Standardized Helm charts and Kubernetes manifests
+- Platform API and CLI design
+- GitOps deployment integration
+- Workload identity and shared secret integration
+- Security guardrails and least-privilege defaults
+- Tenant isolation with namespaces, quotas and policies
+- Platform lifecycle and upgrade management
+- Developer onboarding and getting-started guides
+- Platform user feedback and adoption measurements
+- Platform developer productivity metrics
+- Platform SLOs and support model
+- Reducing developer cognitive load
+
+<a id="topic-27-finops-and-cloud-cost-optimization"></a>
+## 27. FinOps and Cloud Cost Optimization
+
+- Cloud pricing models and cost drivers
+- Compute resource rightsizing
+- Storage cost and lifecycle classes
+- Network egress and cross-zone traffic costs
+- Managed database and cache cost models
+- Cost tagging and chargeback/showback
+- Budget alerts and forecast tracking
+- Kubernetes request/limit cost optimization
+- Overprovisioning detection
+- Reserved/committed capacity overview
+- Spot/preemptible capacity trade-offs
+- Cost versus reliability decisions
+- Cost-aware architecture and vendor evaluation
+- FinOps metrics for shared platforms
+
+<a id="topic-28-hands-on-systems"></a>
+## 28. Hands-On Systems
+
+- Production-style Django API
+- PostgreSQL-backed data model
+- Redis caching integration
+- Celery background workers
+- Idempotent webhook processing
+- Transactional outbox implementation
+- Dockerized local environment
+- Reverse proxy and TLS setup
+- CI/CD pipeline
+- Cloud deployment
+- Zero-downtime migration
+- Structured logging
+- Metrics and dashboards
+- Distributed tracing
+- Load testing
+- Backup and restore exercise
+- Failure and recovery exercise
+- Kubernetes deployment
+- Terraform-managed infrastructure
+- Log-ingestion pipeline
+- Build a versioned REST API with OpenAPI
+- Add object-level authorization and negative tests
+- Add safe schema migrations with expand/contract
+- Write SQL performance investigation with EXPLAIN ANALYZE
+- Test duplicate webhook deliveries and idempotency
+- Simulate worker crashes and message redelivery
+- Build CI that runs tests, linters and security scanning
+- Deploy to two independently isolated environments
+- Set up HTTPS certificates and automatic renewal
+- Implement safe application shutdown
+- Provision a VPC, service and database with Terraform
+- Deploy and roll back an application on Kubernetes
+- Add centralized logs, Prometheus metrics and tracing
+- Write SLOs and actionable burn-rate alerts
+- Perform load testing and fix the bottleneck
+- Run a database restore into a clean environment
+- Run a game day for database/queue/service unavailability
+- Create platform golden-path template for a second service
+- Write architecture diagram and ADRs for the capstone
+- Document a reproducible local development setup
+- Create incident runbook and postmortem based on an outage drill
+- Deliver a complete readme, setup guide and portfolio summary
+
+<a id="topic-29-ai-assisted-engineering-and-automation"></a>
+## 29. AI-Assisted Engineering and Automation
+
+- AI-assisted code completion and generation
+- AI-assisted debugging with verification
+- AI-assisted unit/integration test generation
+- AI-assisted documentation and runbooks
+- AI-assisted Terraform/Kubernetes config review
+- Validating generated code by tests and inspection
+- Reviewing AI-generated infrastructure changes carefully
+- Protecting secrets, private data and credentials in AI tools
+- Prompt injection and untrusted external text awareness
+- LLM API integration fundamentals
+- Using AI as a tutor while proving independent understanding
+
+<a id="topic-30-interview-and-professional-skills"></a>
+## 30. Interview and Professional Skills
+
+- Explaining a request end to end
+- Explaining Django’s production architecture
+- Explaining database choices
+- Explaining scaling choices
+- Explaining reliability choices
+- Explaining security choices
+- System-design interview structure
+- Functional requirement discovery
+- Non-functional requirement discovery
+- Capacity estimation
+- Architecture sketching
+- Bottleneck identification
+- Tradeoff communication
+- Design evolution
+- Project architecture narratives
+- Production incident narratives
+- Performance-optimization narratives
+- Behavioral interviews
+- Technical writing
+- Cross-team communication
+- Ownership and prioritization
+- DSA interview practice
+- Mock interviews
+- Owning moderately complex tickets end-to-end
+- Breaking work into small independently testable changes
+- Estimating time and surfacing unknowns
+- Asking for help and escalating early
+- Writing concise technical updates and handoffs
+- Teaching or reviewing teammate changes
+- Preparing an incident postmortem narrative
+- Explaining a real production-like trade-off
+- Speaking clearly about what you did versus what you observed
+- Understanding mid-level expectations versus senior responsibilities
+
+<a id="topic-31-advanced-and-optional-specializations"></a>
+## 31. Advanced and Optional Specializations
+
+- BGP basics and advanced network routing
+- Software-defined networking (SDN)
+- eBPF networking and observability
+- Advanced CNI internals
+- Writing Kubernetes operators/controllers
+- Cluster API and Kubernetes lifecycle management
+- Crossplane and infrastructure control planes
+- Service meshes with Istio/Linkerd
+- Envoy proxy fundamentals
+- Multi-cluster Kubernetes operations
+- Raft consensus internals
+- Paxos fundamentals
+- Distributed database internals
+- Advanced event sourcing and CQRS
+- Multi-region active-active architecture
+- Custom Terraform provider development
+- Multi-cloud design
+- Bare-metal and PXE provisioning
+- Advanced Linux kernel tuning
+- Serverless application architecture
+- Deep Elasticsearch/OpenSearch operations
+- Advanced Kafka cluster administration
+- Apache Flink and stream processing
+- HashiCorp Vault operations
+- Open Policy Agent (OPA) and Rego
+- Kyverno policy management
+- Backstage plugin development
+- WebAssembly runtimes
+- Advanced disaster recovery and regional failover
+
